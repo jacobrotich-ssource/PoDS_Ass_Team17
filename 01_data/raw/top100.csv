@@ -1,101 +1,101 @@
-"appid","name","developer","publisher","owners","score_rank","average_forever","average_2weeks","median_forever","median_2weeks","ccu","price","initialprice","discount","positive","negative"
-570,"Dota 2","Valve","Valve","200,000,000 .. 500,000,000","62",72524,1976,3711,1329,769977,0,0,0,2291849,562981
-730,"Counter-Strike: Global Offensive","Valve","Valve","200,000,000 .. 500,000,000","72",36190,769,8383,302,1301930,0,0,0,8604004,1433817
-440,"Team Fortress 2","Valve","Valve","100,000,000 .. 200,000,000","85",24375,718,4334,105,121058,0,0,0,1155044,112369
-578080,"PUBG: BATTLEGROUNDS","PUBG Corporation","KRAFTON, Inc.","100,000,000 .. 200,000,000","38",21974,857,4829,276,841541,0,0,0,1658688,1080784
-1172470,"Apex Legends","Respawn","Electronic Arts","100,000,000 .. 200,000,000","44",10812,655,863,243,203840,0,0,0,737231,348559
-1623730,"Palworld","Pocketpair","Pocketpair","50,000,000 .. 100,000,000","93",4877,704,2789,157,69320,20.99,29.99,30,411217,22702
-2767030,"Marvel Rivals","NetEase Games","NetEase Games","50,000,000 .. 100,000,000","52",3677,1020,418,517,77515,0,0,0,324034,109210
-2358720,"Black Myth: Wukong","Game Science","Game Science","50,000,000 .. 100,000,000","97",3228,65,2844,48,18516,41.99,59.99,30,854943,32297
-252490,"Rust","Facepunch Studios","Facepunch Studios","50,000,000 .. 100,000,000","74",18206,1938,2904,700,108098,19.99,39.99,50,1036314,155575
-230410,"Warframe","Digital Extremes","Digital Extremes","50,000,000 .. 100,000,000","76",13340,1654,516,614,79185,0,0,0,604070,83564
-304930,"Unturned","Smartly Dressed Games","Smartly Dressed Games","50,000,000 .. 100,000,000","85",4236,1933,320,281,16331,0,0,0,515006,50900
-1599340,"Lost Ark","Smilegate RPG","Amazon Game Studios","50,000,000 .. 100,000,000","48",6488,12,880,12,7269,0,0,0,142887,60304
-236390,"War Thunder","Gaijin Entertainment","Gaijin Network Ltd","20,000,000 .. 50,000,000","49",12768,582,598,285,110179,0,0,0,581095,234685
-2246340,"Monster Hunter Wilds","CAPCOM Co., Ltd.","CAPCOM Co., Ltd.","20,000,000 .. 50,000,000","34",4653,468,3365,156,38184,29.99,39.99,25,111582,95396
-553850,"HELLDIVERS 2","Arrowhead Game Studios","PlayStation Publishing LLC","20,000,000 .. 50,000,000","51",5581,418,2406,122,47682,29.99,39.99,25,638228,225016
-4115450,"Phantom Blade Zero","S-GAME Studio","S-GAME Publishing","20,000,000 .. 50,000,000","95",2512,785,2787,442,44087,59.99,59.99,0,155309,6721
-552990,"World of Warships","Wargaming Group Limited","Wargaming Group Limited","20,000,000 .. 50,000,000","55",6919,542,311,451,13422,0,0,0,125334,37521
-1245620,"ELDEN RING","FromSoftware, Inc.","FromSoftware, Inc., Bandai Namco Entertainment","20,000,000 .. 50,000,000","90",8133,533,5167,281,41012,38.99,59.99,35,787568,57201
-291550,"Brawlhalla","Blue Mammoth Games","Ubisoft","20,000,000 .. 50,000,000","61",3502,157,239,35,13828,0,0,0,332085,86519
-431960,"Wallpaper Engine","Wallpaper Engine Team","Wallpaper Engine Team","20,000,000 .. 50,000,000","98",5455,156,1110,6,111352,3.99,4.99,20,939973,23812
-359550,"Tom Clancy's Rainbow Six Siege","Ubisoft Montreal","Ubisoft","20,000,000 .. 50,000,000","64",12981,501,2047,256,93204,0,0,0,1297693,285233
-550,"Left 4 Dead 2","Valve","Valve","20,000,000 .. 50,000,000","98",2646,105,533,73,50500,1.99,9.99,80,811315,20150
-1086940,"Baldur's Gate 3","Larian Studios","Larian Studios","20,000,000 .. 50,000,000","97",8310,839,4909,314,44313,38.99,59.99,35,748103,24460
-1085660,"Destiny 2","Bungie","Bungie","20,000,000 .. 50,000,000","59",14561,1274,513,220,17023,0,0,0,524609,141289
-4000,"Garry's Mod","Facepunch Studios","Valve","20,000,000 .. 50,000,000","97",10992,232,1194,156,32397,4.99,9.99,50,1074358,33309
-1449850,"Yu-Gi-Oh! Master Duel","KONAMI","KONAMI","20,000,000 .. 50,000,000","48",5219,580,667,368,14755,0,0,0,73960,30445
-413150,"Stardew Valley","ConcernedApe","ConcernedApe","20,000,000 .. 50,000,000","99",4536,571,1576,385,104478,8.99,14.99,40,899368,13372
-1091500,"Cyberpunk 2077","CD PROJEKT RED","CD PROJEKT RED","20,000,000 .. 50,000,000","76",5545,572,3277,185,57632,17.99,59.99,70,810870,111993
-2694490,"Path of Exile 2","Grinding Gear Games","Grinding Gear Games","20,000,000 .. 50,000,000","55",10701,1737,2948,1012,476284,0,0,0,196864,59820
-238960,"Path of Exile","Grinding Gear Games","Grinding Gear Games","20,000,000 .. 50,000,000","81",13247,2866,539,1304,6546,0,0,0,224528,27588
-945360,"Among Us","Innersloth","Innersloth","20,000,000 .. 50,000,000","88",1549,75,605,63,8974,2.99,4.99,40,615901,50999
-892970,"Valheim","Iron Gate AB","Coffee Stain Publishing","20,000,000 .. 50,000,000","90",5638,662,2130,494,32808,23.99,29.99,20,473370,31293
-242760,"The Forest","Endnight Games Ltd","Endnight Games Ltd","20,000,000 .. 50,000,000","95",1621,608,772,601,12107,3.79,19.99,81,561575,26045
-10,"Counter-Strike","Valve","Valve","20,000,000 .. 50,000,000","97",12885,2029,209,420,13476,1.99,9.99,80,166410,5200
-367520,"Hollow Knight","Team Cherry","Team Cherry","20,000,000 .. 50,000,000","97",2422,166,1089,72,20533,7.49,14.99,50,500078,15605
-292030,"The Witcher 3: Wild Hunt — Remastered","CD PROJEKT RED","CD PROJEKT RED","20,000,000 .. 50,000,000","97",3852,371,989,113,26310,19.99,49.99,60,829954,30573
-899770,"Last Epoch","Eleventh Hour Games","Eleventh Hour Games, KRAFTON, Inc","20,000,000 .. 50,000,000","55",5209,38,2489,38,909,24.49,34.99,30,82138,25204
-438100,"VRChat","VRChat Inc.","VRChat Inc.","20,000,000 .. 50,000,000","51",5741,838,144,388,57199,0,0,0,204044,74192
-1568590,"Goose Goose Duck","Gaggle Studios, Inc.","Gaggle Studios, Inc.","20,000,000 .. 50,000,000","74",2236,314,260,274,6743,0,0,0,72478,11296
-1174180,"Red Dead Redemption 2","Rockstar Games","Rockstar Games","10,000,000 .. 20,000,000","88",4084,557,1962,134,58772,14.99,59.99,75,832907,64754
-227300,"Euro Truck Simulator 2","SCS Software","SCS Software","10,000,000 .. 20,000,000","98",7708,374,1567,132,46372,4.99,19.99,75,754756,20229
-739630,"Phasmophobia","Kinetic Games","Kinetic Games","10,000,000 .. 20,000,000","93",2377,200,964,96,15122,13.99,19.99,30,652646,37559
-444090,"Paladins","Evil Mojo Games","Hi-Rez Studios","10,000,000 .. 20,000,000","72",3194,281,677,282,1124,0,0,0,293568,51582
-1203220,"NARAKA: BLADEPOINT","24 Entertainment","NetEase Games ","10,000,000 .. 20,000,000","51",8828,264,384,167,75153,0,0,0,223370,81303
-346110,"ARK: Survival Evolved","Studio Wildcard, Instinct Games, Efecto Studios, Virtual Basement LLC","Studio Wildcard, Snail Games USA","10,000,000 .. 20,000,000","68",12343,2391,1236,236,22092,9.89,14.99,34,496400,95152
-3164500,"Schedule I","TVGS","TVGS","10,000,000 .. 20,000,000","98",1737,308,1243,230,15436,11.99,19.99,40,291192,6532
-4262460,"ROB RUN","Kefir","Kefir","10,000,000 .. 20,000,000","33",1955,1437,366,588,379998,0,0,0,99197,100804
-990080,"Hogwarts Legacy","Avalanche Software","Warner Bros. Games","10,000,000 .. 20,000,000","81",2274,272,1571,193,15616,5.99,59.99,90,252953,28786
-1966720,"Lethal Company","Zeekerss","Zeekerss","10,000,000 .. 20,000,000","97",1362,363,639,314,4631,9.99,9.99,0,400243,12473
-1222670,"The Sims 4","Maxis","Electronic Arts","10,000,000 .. 20,000,000","74",3040,207,343,214,28585,0,0,0,176862,27987
-3241660,"R.E.P.O.","semiwork","semiwork","10,000,000 .. 20,000,000","97",1301,233,612,151,29778,6.49,9.99,35,347327,14163
-582010,"Monster Hunter: World","CAPCOM Co., Ltd.","CAPCOM Co., Ltd.","10,000,000 .. 20,000,000","81",9218,197,2880,101,21231,7.79,29.99,74,286557,34225
-322330,"Don't Starve Together","Klei Entertainment","Klei Entertainment","10,000,000 .. 20,000,000","93",3377,1542,552,146,54026,4.94,14.99,67,364441,19519
-1240440,"Halo Infinite","343 Industries","Xbox Game Studios","10,000,000 .. 20,000,000","46",1146,67,190,67,1998,0,0,0,125843,55722
-381210,"Dead by Daylight","Behaviour Interactive Inc.","Behaviour Interactive Inc.","10,000,000 .. 20,000,000","59",12803,479,1381,180,58122,7.99,19.99,60,535468,146578
-620,"Portal 2","Valve","Valve","10,000,000 .. 20,000,000","99",940,123,511,123,3263,1.99,9.99,80,389654,5034
-1046930,"Dota Underlords","Valve","Valve","10,000,000 .. 20,000,000","66",2728,68,347,25,809,0,0,0,74818,16171
-2622380,"ELDEN RING NIGHTREIGN","FromSoftware, Inc.","FromSoftware, Inc., Bandai Namco Entertainment","10,000,000 .. 20,000,000","68",5498,939,2276,291,30604,27.99,39.99,30,109654,21792
-444200,"World of Tanks Blitz","Wargaming Group Limited","Wargaming Group Limited","10,000,000 .. 20,000,000","57",4724,100,210,101,10607,0,0,0,120161,34334
-648800,"Raft","Redbeet Interactive","Axolot Games","10,000,000 .. 20,000,000","90",2016,219,1002,178,21237,13.39,19.99,33,304293,22710
-1665460,"eFootball","KONAMI","KONAMI","10,000,000 .. 20,000,000","34",2090,359,162,203,18673,0,0,0,64399,58407
-386360,"SMITE","Titan Forge Games","Hi-Rez Studios","10,000,000 .. 20,000,000","59",5851,0,250,0,1194,0,0,0,94311,25564
-80,"Counter-Strike: Condition Zero","Valve","Valve","10,000,000 .. 20,000,000","83",1775,3197,32,3197,553,1.99,9.99,80,19722,1978
-1517290,"Battlefield 2042","DICE","Electronic Arts","10,000,000 .. 20,000,000","33",2852,126,1008,126,1304,2.99,59.99,95,128664,132266
-1030300,"Hollow Knight: Silksong","Team Cherry","Team Cherry","10,000,000 .. 20,000,000","83",3041,476,2389,273,45022,14.99,19.99,25,372064,41225
-477160,"Human Fall Flat","No Brakes Games","Curve Games","10,000,000 .. 20,000,000","93",937,122,378,122,6793,5.99,19.99,70,167272,9557
-550650,"Black Squad","VALOFE, NS STUDIO","VALOFE","10,000,000 .. 20,000,000","54",1715,68,80,68,246,0,0,0,61524,19639
-548430,"Deep Rock Galactic","Ghost Ship Games","Coffee Stain Publishing","10,000,000 .. 20,000,000","98",3502,313,840,142,13589,8.99,29.99,70,299986,8322
-220,"Half-Life 2","Valve","Valve","10,000,000 .. 20,000,000","98",966,330,361,225,2789,1.99,9.99,80,202142,4742
-70,"Half-Life","Valve","Valve","10,000,000 .. 20,000,000","97",522,118,158,118,1546,1.99,9.99,80,115520,4059
-433850,"Z1 Battle Royale","Daybreak Game Company","Daybreak Game Company","10,000,000 .. 20,000,000","35",3198,0,182,0,14,0,0,0,112979,89150
-250900,"The Binding of Isaac: Rebirth","Nicalis, Inc., Edmund McMillen","Nicalis, Inc.","10,000,000 .. 20,000,000","97",9096,273,1785,121,37452,4.94,14.99,67,419040,15186
-304050,"Trove","gamigo US Inc.","gamigo US Inc.","10,000,000 .. 20,000,000","61",2437,71,200,71,463,0,0,0,74037,18808
-239140,"Dying Light","Techland","Techland","10,000,000 .. 20,000,000","95",2160,741,1117,733,11912,2.49,24.99,90,361876,18132
-322170,"Geometry Dash","RobTop Games","RobTop Games","10,000,000 .. 20,000,000","90",5837,235,561,32,57565,2.49,4.99,50,581552,43407
-1326470,"Sons Of The Forest","Endnight Games Ltd","Newnight ","10,000,000 .. 20,000,000","78",1468,427,904,251,28415,8.09,29.99,73,259062,33136
-261550,"Mount & Blade II: Bannerlord","TaleWorlds Entertainment","TaleWorlds Entertainment","10,000,000 .. 20,000,000","76",8323,832,3745,309,44348,19.99,49.99,60,206823,28565
-284160,"BeamNG.drive","BeamNG","BeamNG","10,000,000 .. 20,000,000","98",7594,252,852,120,31776,19.99,24.99,20,396709,11284
-526870,"Satisfactory","Coffee Stain Studios","Coffee Stain Publishing","10,000,000 .. 20,000,000","98",5729,896,2428,501,23471,27.99,39.99,30,234652,6362
-767560,"War Robots","MY.GAMES","MY.GAMES","10,000,000 .. 20,000,000","38",1650,17,69,17,1955,0,0,0,19047,12660
-532210,"Life is Strange 2","DONTNOD Entertainment, Feral Interactive (Mac), Feral Interactive (Linux)","Square Enix, Feral Interactive (Mac), Feral Interactive (Linux)","10,000,000 .. 20,000,000","76",957,0,213,0,344,0,0,0,36806,5169
-1426210,"It Takes Two","Hazelight Studios","Electronic Arts","10,000,000 .. 20,000,000","95",1089,251,881,172,41989,7.99,39.99,80,215718,9718
-814380,"Sekiro: Shadows Die Twice - GOTY Edition","FromSoftware, Inc.","Activision (Excluding Japan and Asia), FromSoftware, Inc. (Japan), 方块游戏 (Asia)","10,000,000 .. 20,000,000","95",2621,156,1544,195,7820,29.99,59.99,50,252116,13110
-240,"Counter-Strike: Source","Valve","Valve","10,000,000 .. 20,000,000","97",6313,2494,347,2494,4034,1.99,9.99,80,131817,4933
-2050650,"Resident Evil 4","CAPCOM Co., Ltd.","CAPCOM Co., Ltd.","10,000,000 .. 20,000,000","98",2083,54,1540,28,14059,9.99,39.99,75,194622,5177
-1407200,"World of Tanks","Wargaming Group Limited","Wargaming Group Limited","10,000,000 .. 20,000,000","61",3238,544,165,440,16281,0,0,0,82280,21521
-3240220,"Grand Theft Auto V Enhanced","Rockstar North","Rockstar Games","10,000,000 .. 20,000,000","72",2482,1060,542,207,84314,14.99,29.99,50,211606,36954
-221100,"DayZ","Bohemia Interactive","Bohemia Interactive","10,000,000 .. 20,000,000","59",19085,1191,2191,997,47649,22.49,49.99,55,308569,84327
-289070,"Sid Meier’s Civilization VI","Firaxis Games, Aspyr (Mac), Aspyr (Linux)","2K, Aspyr (Mac), Aspyr (Linux)","5,000,000 .. 10,000,000","74",6066,370,1500,224,36999,5.99,59.99,90,240677,38142
-251570,"7 Days to Die","The Fun Pimps","The Fun Pimps Entertainment LLC","5,000,000 .. 10,000,000","76",7849,605,1507,298,25764,24.74,44.99,45,241649,35521
-255710,"Cities: Skylines","Colossal Order","Paradox Interactive","5,000,000 .. 10,000,000","88",3827,2648,837,1058,9242,8.99,29.99,70,204921,16207
-264710,"Subnautica","Unknown Worlds Entertainment","Unknown Worlds Entertainment","5,000,000 .. 10,000,000","98",2052,383,1012,384,4791,7.49,29.99,75,336181,9832
-224260,"No More Room in Hell","No More Room in Hell Team","Lever Games","5,000,000 .. 10,000,000","81",612,0,99,0,504,0,0,0,69309,7811
-1238810,"Battlefield V","DICE","Electronic Arts","5,000,000 .. 10,000,000","48",2523,2662,603,195,9126,2.49,49.99,95,168763,70624
-594650,"Hunt: Showdown 1896","Crytek","Crytek","5,000,000 .. 10,000,000","52",11178,1155,697,544,26738,11.99,29.99,60,162758,54602
-489520,"Minion Masters","BetaDwarf","BetaDwarf","5,000,000 .. 10,000,000","81",2708,85,149,85,259,0,0,0,58436,6943
-632360,"Risk of Rain 2","Hopoo Games","Gearbox Publishing, 2K","5,000,000 .. 10,000,000","90",3533,260,1190,111,7311,8.24,24.99,67,229378,14850
-306130,"The Elder Scrolls Online","ZeniMax Online Studios","Bethesda Softworks","5,000,000 .. 10,000,000","66",12100,1398,1050,111,9008,4.99,19.99,75,111102,24025
-700330,"SCP: Secret Laboratory","Northwood Studios","Northwood Studios","5,000,000 .. 10,000,000","83",2488,275,81,146,5608,0,0,0,216355,21405
-275850,"No Man's Sky","Hello Games","Hello Games","5,000,000 .. 10,000,000","70",3943,203,1439,159,9098,23.99,59.99,60,274342,50927
+"name","developer","publisher","owners","score_rank","appid","average_forever","average_2weeks","median_forever","median_2weeks","ccu","price","initialprice","discount","positive","negative"
+"Dota 2","Valve","Valve","200,000,000 .. 500,000,000","61",570,59710,1802,2435,1421,807598,0,0,0,2292366,563167
+"Counter-Strike 2","Valve","Valve","200,000,000 .. 500,000,000","71",730,35785,749,8517,307,1265159,0,0,0,8604786,1434084
+"PUBG: BATTLEGROUNDS","PUBG Corporation","KRAFTON, Inc.","100,000,000 .. 200,000,000","37",578080,22821,961,4994,322,1093187,0,0,0,1658605,1080677
+"Team Fortress 2","Valve","Valve","100,000,000 .. 200,000,000","85",440,21865,839,4905,328,129319,0,0,0,1155185,112369
+"Apex Legends","Respawn","Electronic Arts","100,000,000 .. 200,000,000","43",1172470,11551,680,960,231,196995,0,0,0,737375,348616
+"Marvel Rivals","NetEase Games","NetEase Games","50,000,000 .. 100,000,000","51",2767030,3334,750,399,130,74795,0,0,0,324213,109298
+"Black Myth: Wukong","Game Science","Game Science","50,000,000 .. 100,000,000","97",2358720,3337,835,2975,597,19393,41.99,59.99,30,854982,32307
+"Rust","Facepunch Studios","Facepunch Studios","50,000,000 .. 100,000,000","73",252490,19337,1024,3080,625,129504,19.99,39.99,50,1036806,155729
+"Warframe","Digital Extremes","Digital Extremes","50,000,000 .. 100,000,000","75",230410,13525,1489,512,389,83086,0,0,0,604276,83575
+"Unturned","Smartly Dressed Games","Smartly Dressed Games","50,000,000 .. 100,000,000","85",304930,6505,3285,278,1773,16359,0,0,0,515013,50894
+"War Thunder","Gaijin Entertainment","Gaijin Network Ltd","20,000,000 .. 50,000,000","47",236390,11574,826,568,186,103982,0,0,0,581461,234884
+"Monster Hunter Wilds","CAPCOM Co., Ltd.","CAPCOM Co., Ltd.","20,000,000 .. 50,000,000","33",2246340,4583,405,3066,96,37861,29.99,39.99,25,111649,95401
+"HELLDIVERS 2","Arrowhead Game Studios","PlayStation Publishing LLC","20,000,000 .. 50,000,000","50",553850,5830,340,2530,126,43285,29.99,39.99,25,638326,225095
+"Terraria","Re-Logic","Re-Logic","20,000,000 .. 50,000,000","98",105600,8073,470,2488,233,49208,4.99,9.99,50,1226032,30966
+"Phantom Blade Zero","S-GAME Studio","S-GAME Publishing","20,000,000 .. 50,000,000","95",4115450,2688,574,2805,170,42251,59.99,59.99,0,155494,6744
+"World of Warships","Wargaming Group Limited","Wargaming Group Limited","20,000,000 .. 50,000,000","54",552990,8226,575,310,523,13942,0,0,0,125354,37531
+"ELDEN RING","FromSoftware, Inc.","FromSoftware, Inc., Bandai Namco Entertainment","20,000,000 .. 50,000,000","90",1245620,8463,477,6025,303,43512,38.99,59.99,35,787944,57233
+"Brawlhalla","Blue Mammoth Games","Ubisoft","20,000,000 .. 50,000,000","60",291550,2979,281,228,78,13846,0,0,0,332108,86593
+"Wallpaper Engine","Wallpaper Engine Team","Wallpaper Engine Team","20,000,000 .. 50,000,000","98",431960,5116,60,1095,4,116822,3.99,4.99,20,940383,23822
+"Left 4 Dead 2","Valve","Valve","20,000,000 .. 50,000,000","98",550,2381,294,550,131,57606,1.99,9.99,80,811527,20154
+"Tom Clancy's Rainbow Six Siege","Ubisoft Montreal","Ubisoft","20,000,000 .. 50,000,000","63",359550,13605,520,2433,240,85219,0,0,0,1298050,285383
+"Baldur's Gate 3","Larian Studios","Larian Studios","20,000,000 .. 50,000,000","97",1086940,8128,747,4933,303,46723,38.99,59.99,35,748378,24473
+"Destiny 2","Bungie","Bungie","20,000,000 .. 50,000,000","58",1085660,13571,1270,552,307,16936,0,0,0,524670,141286
+"Garry's Mod","Facepunch Studios","Valve","20,000,000 .. 50,000,000","97",4000,12711,447,1214,128,32766,4.99,9.99,50,1074548,33312
+"Stardew Valley","ConcernedApe","ConcernedApe","20,000,000 .. 50,000,000","99",413150,4959,574,1647,114,103730,8.99,14.99,40,899913,13378
+"Path of Exile 2","Grinding Gear Games","Grinding Gear Games","20,000,000 .. 50,000,000","54",2694490,9594,1848,2718,1021,470379,0,0,0,198266,60011
+"Cyberpunk 2077","CD PROJEKT RED","CD PROJEKT RED","20,000,000 .. 50,000,000","75",1091500,5009,539,3204,264,59973,17.99,59.99,70,811704,112011
+"Path of Exile","Grinding Gear Games","Grinding Gear Games","20,000,000 .. 50,000,000","80",238960,13046,2290,546,314,6354,0,0,0,224547,27592
+"Among Us","Innersloth","Innersloth","20,000,000 .. 50,000,000","87",945360,1311,100,587,90,8056,2.99,4.99,40,615996,51006
+"Valheim","Iron Gate AB","Coffee Stain Publishing","20,000,000 .. 50,000,000","90",892970,5214,589,2002,389,32244,23.99,29.99,20,473477,31301
+"The Forest","Endnight Games Ltd","Endnight Games Ltd","20,000,000 .. 50,000,000","95",242760,1456,241,797,241,12722,3.79,19.99,81,561848,26057
+"Counter-Strike","Valve","Valve","20,000,000 .. 50,000,000","97",10,11463,227,237,46,14081,1.99,9.99,80,166434,5201
+"Hollow Knight","Team Cherry","Team Cherry","20,000,000 .. 50,000,000","97",367520,2180,260,999,130,21227,7.49,14.99,50,500655,15639
+"The Witcher 3: Wild Hunt — Remastered","CD PROJEKT RED","CD PROJEKT RED","20,000,000 .. 50,000,000","97",292030,3473,413,890,270,26987,19.99,49.99,60,830159,30586
+"Last Epoch","Eleventh Hour Games","Eleventh Hour Games, KRAFTON, Inc","20,000,000 .. 50,000,000","54",899770,5500,38,2328,38,1026,24.49,34.99,30,82136,25205
+"VRChat","VRChat Inc.","VRChat Inc.","20,000,000 .. 50,000,000","50",438100,5595,1516,149,561,63511,0,0,0,204080,74210
+"Red Dead Redemption 2","Rockstar Games","Rockstar Games","10,000,000 .. 20,000,000","87",1174180,3970,589,1821,147,61263,14.99,59.99,75,834018,64793
+"WARDOGS","BULKHEAD","Team17","10,000,000 .. 20,000,000","47",1867240,4843,1069,2406,367,34419,31.99,39.99,20,137562,55370
+"Euro Truck Simulator 2","SCS Software","SCS Software","10,000,000 .. 20,000,000","98",227300,6226,407,1512,141,50630,4.99,19.99,75,755115,20241
+"Phasmophobia","Kinetic Games","Kinetic Games","10,000,000 .. 20,000,000","92",739630,2428,270,1035,182,15412,13.99,19.99,30,652728,37573
+"Paladins","Evil Mojo Games","Hi-Rez Studios","10,000,000 .. 20,000,000","71",444090,6145,139,609,140,1158,0,0,0,293560,51581
+"PAYDAY 2","OVERKILL - a Starbreeze Studio., Sidetrack Games","Starbreeze Entertainment","10,000,000 .. 20,000,000","80",218620,6376,608,474,240,12333,0.99,9.99,90,402689,45187
+"NARAKA: BLADEPOINT","24 Entertainment","NetEase Games ","10,000,000 .. 20,000,000","50",1203220,9666,486,492,160,70240,0,0,0,223378,81321
+"ARK: Survival Evolved","Studio Wildcard, Instinct Games, Efecto Studios, Virtual Basement LLC","Studio Wildcard, Snail Games USA","10,000,000 .. 20,000,000","67",346110,12055,852,1021,852,22141,9.89,14.99,34,496499,95175
+"Borderlands 2","Gearbox Software, Aspyr (Mac), Aspyr (Linux)","2K, Aspyr (Mac), Aspyr (Linux)","10,000,000 .. 20,000,000","80",49520,2832,417,877,417,2994,1.99,19.99,90,190111,21382
+"Schedule I","TVGS","TVGS","10,000,000 .. 20,000,000","98",3164500,1796,915,1219,203,16916,11.99,19.99,40,291395,6548
+"Hogwarts Legacy","Avalanche Software","Warner Bros. Games","10,000,000 .. 20,000,000","80",990080,2214,265,1551,78,17806,5.99,59.99,90,253091,28806
+"ROB RUN","Kefir","Kefir","10,000,000 .. 20,000,000","31",4262460,1702,1217,322,355,364288,0,0,0,100307,101814
+"Project Zomboid","The Indie Stone","The Indie Stone","10,000,000 .. 20,000,000","92",108600,5162,741,958,384,48364,16.74,24.99,33,362581,22210
+"Halo Infinite","343 Industries","Xbox Game Studios","10,000,000 .. 20,000,000","45",1240440,961,18,206,18,1547,0,0,0,125852,55726
+"Lethal Company","Zeekerss","Zeekerss","10,000,000 .. 20,000,000","97",1966720,1403,197,686,88,4514,9.99,9.99,0,400258,12476
+"The Sims 4","Maxis","Electronic Arts","10,000,000 .. 20,000,000","73",1222670,2285,199,303,97,29175,0,0,0,176944,28002
+"Don't Starve Together","Klei Entertainment","Klei Entertainment","10,000,000 .. 20,000,000","92",322330,3526,1727,547,136,57745,4.94,14.99,67,364506,19528
+"Monster Hunter: World","CAPCOM Co., Ltd.","CAPCOM Co., Ltd.","10,000,000 .. 20,000,000","80",582010,9050,749,2858,411,21727,7.79,29.99,74,286642,34232
+"R.E.P.O.","semiwork","semiwork","10,000,000 .. 20,000,000","97",3241660,1304,273,606,167,32247,6.49,9.99,35,347436,14175
+"Dead by Daylight","Behaviour Interactive Inc.","Behaviour Interactive Inc.","10,000,000 .. 20,000,000","58",381210,12273,427,1315,131,56664,7.99,19.99,60,535356,146506
+"Portal 2","Valve","Valve","10,000,000 .. 20,000,000","99",620,951,243,497,244,3550,1.99,9.99,80,389742,5037
+"Dota Underlords","Valve","Valve","10,000,000 .. 20,000,000","65",1046930,4131,72,454,72,833,0,0,0,74819,16170
+"ELDEN RING NIGHTREIGN","FromSoftware, Inc.","FromSoftware, Inc., Bandai Namco Entertainment","10,000,000 .. 20,000,000","67",2622380,5770,738,2329,315,33093,27.99,39.99,30,109687,21797
+"World of Tanks Blitz","Wargaming Group Limited","Wargaming Group Limited","10,000,000 .. 20,000,000","56",444200,5424,440,146,200,11710,0,0,0,120180,34342
+"Raft","Redbeet Interactive","Axolot Games","10,000,000 .. 20,000,000","90",648800,1625,343,981,197,21721,13.39,19.99,33,304445,22733
+"SMITE","Titan Forge Games","Hi-Rez Studios","10,000,000 .. 20,000,000","58",386360,5672,0,309,0,1221,0,0,0,94311,25566
+"Counter-Strike: Condition Zero","Valve","Valve","10,000,000 .. 20,000,000","83",80,1351,0,31,0,622,1.99,9.99,80,19727,1979
+"Hollow Knight: Silksong","Team Cherry","Team Cherry","10,000,000 .. 20,000,000","83",1030300,2998,594,2359,419,42082,14.99,19.99,25,372897,41264
+"Human Fall Flat","No Brakes Games","Curve Games","10,000,000 .. 20,000,000","92",477160,750,170,375,170,7835,5.99,19.99,70,167299,9561
+"Black Squad","VALOFE, NS STUDIO","VALOFE","10,000,000 .. 20,000,000","53",550650,1511,68,91,68,276,0,0,0,61528,19644
+"Deep Rock Galactic","Ghost Ship Games","Coffee Stain Publishing","10,000,000 .. 20,000,000","98",548430,3532,553,851,257,14461,8.99,29.99,70,300031,8322
+"Half-Life 2","Valve","Valve","10,000,000 .. 20,000,000","98",220,820,15,384,15,2984,1.99,9.99,80,202215,4741
+"Half-Life","Valve","Valve","10,000,000 .. 20,000,000","97",70,1335,97,139,97,1777,1.99,9.99,80,115573,4063
+"Z1 Battle Royale","Daybreak Game Company","Daybreak Game Company","10,000,000 .. 20,000,000","34",433850,3386,0,213,0,13,0,0,0,112974,89147
+"The Binding of Isaac: Rebirth","Nicalis, Inc., Edmund McMillen","Nicalis, Inc.","10,000,000 .. 20,000,000","97",250900,8360,323,2097,140,39293,4.94,14.99,67,419410,15241
+"Dying Light","Techland","Techland","10,000,000 .. 20,000,000","95",239140,1993,245,1130,243,12725,2.49,24.99,90,362068,18145
+"Trove","gamigo US Inc.","gamigo US Inc.","10,000,000 .. 20,000,000","60",304050,4619,0,175,0,417,0,0,0,74037,18808
+"Geometry Dash","RobTop Games","RobTop Games","10,000,000 .. 20,000,000","90",322170,9214,73,397,10,56306,2.49,4.99,50,582027,43465
+"Sons Of The Forest","Endnight Games Ltd","Newnight ","10,000,000 .. 20,000,000","78",1326470,1448,136,923,112,29439,8.09,29.99,73,259387,33175
+"Mount & Blade II: Bannerlord","TaleWorlds Entertainment","TaleWorlds Entertainment","10,000,000 .. 20,000,000","75",261550,8816,854,4357,426,44907,19.99,49.99,60,206932,28574
+"Satisfactory","Coffee Stain Studios","Coffee Stain Publishing","10,000,000 .. 20,000,000","98",526870,7319,1030,2247,899,22333,27.99,39.99,30,234752,6365
+"War Robots","MY.GAMES","MY.GAMES","10,000,000 .. 20,000,000","37",767560,1314,17,86,17,2289,0,0,0,19051,12667
+"BeamNG.drive","BeamNG","BeamNG","10,000,000 .. 20,000,000","98",284160,5714,280,991,122,36264,19.99,24.99,20,397096,11305
+"Grim Dawn","Crate Entertainment","Crate Entertainment","10,000,000 .. 20,000,000","90",219990,5097,279,1208,87,4738,2.49,24.99,90,88646,6323
+"Life is Strange 2","DONTNOD Entertainment, Feral Interactive (Mac), Feral Interactive (Linux)","Square Enix, Feral Interactive (Mac), Feral Interactive (Linux)","10,000,000 .. 20,000,000","75",532210,458,26,224,26,376,0,0,0,36836,5169
+"Castle Crashers","The Behemoth","The Behemoth","10,000,000 .. 20,000,000","97",204360,465,173,258,173,1121,4.49,14.99,70,106811,4102
+"Sekiro: Shadows Die Twice - GOTY Edition","FromSoftware, Inc.","Activision (Excluding Japan and Asia), FromSoftware, Inc. (Japan), 方块游戏 (Asia)","10,000,000 .. 20,000,000","95",814380,2536,281,1399,321,8292,29.99,59.99,50,252236,13124
+"Counter-Strike: Source","Valve","Valve","10,000,000 .. 20,000,000","97",240,7842,93,384,93,4288,1.99,9.99,80,131832,4938
+"Resident Evil 4","CAPCOM Co., Ltd.","CAPCOM Co., Ltd.","10,000,000 .. 20,000,000","98",2050650,2253,466,1462,95,15069,9.99,39.99,75,194786,5181
+"The Elder Scrolls V: Skyrim","Bethesda Game Studios","Bethesda Softworks","10,000,000 .. 20,000,000","92",72850,6613,198,2946,198,1575,19.99,19.99,0,170939,10036
+"Grand Theft Auto V Enhanced","Rockstar North","Rockstar Games","10,000,000 .. 20,000,000","71",3240220,1970,671,447,176,82915,14.99,29.99,50,211852,36973
+"DayZ","Bohemia Interactive","Bohemia Interactive","10,000,000 .. 20,000,000","58",221100,16034,969,1925,431,48522,22.49,49.99,55,308615,84331
+"Sid Meier’s Civilization VI","Firaxis Games, Aspyr (Mac), Aspyr (Linux)","2K, Aspyr (Mac), Aspyr (Linux)","5,000,000 .. 10,000,000","73",289070,5355,656,1461,245,40020,5.99,59.99,90,240741,38148
+"PlanetSide 2","Rogue Planet Games","Daybreak Game Company","5,000,000 .. 10,000,000","61",218230,8816,535,224,535,512,0,0,0,60290,14772
+"7 Days to Die","The Fun Pimps","The Fun Pimps Entertainment LLC","5,000,000 .. 10,000,000","75",251570,7266,593,1649,412,26800,24.74,44.99,45,241689,35526
+"Cities: Skylines","Colossal Order","Paradox Interactive","5,000,000 .. 10,000,000","87",255710,5742,206,841,206,9408,8.99,29.99,70,204951,16224
+"Battlefield V","DICE","Electronic Arts","5,000,000 .. 10,000,000","46",1238810,2152,1502,589,436,10160,2.49,49.99,95,168788,70653
+"Subnautica","Unknown Worlds","Unknown Worlds","5,000,000 .. 10,000,000","98",264710,4113,217,1028,191,4942,7.49,29.99,75,336330,9836
+"BioShock Infinite: Legacy Edition","Irrational Games, Virtual Programming (Linux)","2K","5,000,000 .. 10,000,000","90",8870,843,142,563,77,1631,7,19.99,65,103358,7387
+"No More Room in Hell","No More Room in Hell Team","Lever Games","5,000,000 .. 10,000,000","80",224260,716,0,92,0,617,0,0,0,69312,7814
+"Tomb Raider Game of the Year","Crystal Dynamics, Eidos-Montréal, Feral Interactive (Mac), Nixxes","Crystal Dynamics, Feral Interactive (Mac)","5,000,000 .. 10,000,000","95",203160,2289,75,516,75,3696,1.99,19.99,90,170060,7205
+"Hunt: Showdown 1896","Crytek","Crytek","5,000,000 .. 10,000,000","51",594650,8243,632,814,552,26628,11.99,29.99,60,162804,54617
+"Minion Masters","BetaDwarf","BetaDwarf","5,000,000 .. 10,000,000","80",489520,3241,0,200,0,265,0,0,0,58436,6944
+"Risk of Rain 2","Hopoo Games","Gearbox Publishing, 2K","5,000,000 .. 10,000,000","90",632360,3222,244,1035,81,7655,8.24,24.99,67,229450,14856

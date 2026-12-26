@@ -1,243 +1,249 @@
-# collect_data.R:
-# 1. Connects to Steam and SteamSpy APIs
-# 2. Download SteamSpy top 100 game data
-# 3. Download Path of Exile game details
-# 4. Download Steam review summary information
-# 5. Download individual Steam reviews
-# 6. Select useful information from each response
-# 7. Convert the extracted information into data frames
-# 8. Save raw and simplified datasets
-# The assigned game is Path of Exile.
-# Steam App ID: 238960
+# to collect data 
+# Collects data on Path of Exile (Steam App ID 238960) from three APIs:
+#3 apis used ´
+#   Steam Store API   - what the game is
+#   SteamSpy API      - how popular it is
+#   Steam Reviews API - what players say about it
+# Collected and partially processed datasets are saved in 01_data/raw.
+
+rm(list = ls()) # remove objects from current environment
+
+library(httr)       # send requests to APIs
+library(jsonlite)   # convert between JSON and R objects
+library(lubridate)  # convert Unix timestamps to dates
 
 
-# Below ,clear the workspace - prevention of old variables
-# from interfering with this script.
+# Settings 
+INSPECT_ONLY <- FALSE  # TRUE = show the API responses, then stop
+OVERWRITE    <- FALSE  # TRUE isto replace reviews that were saved earlier
 
-rm(list = ls())
+GAME_ID           <- 238960L # team App ID assigned to Group 17
+N_BATCH           <- 100L  # number of review pages to request
+REVIEWS_PER_BATCH <- 100L  # 100 is the maximum Steam allows per page (max data will be about 100 * 100 -> 10k reviews, maybe lower because of api restrictions)
 
-
-# 2. Load packages
-
-library(httr)       # Used to send requests to APIs.
-library(jsonlite)   # Used to convert JSON into R objects.
-library(lubridate)  # Used to convert Unix timestamps into dates.
-
-
-# 3. Configuration
-
-# Steam App ID for the assigned game.
-
-GAME_ID <- 238960L
-
-
-# Number of review batches to request.
-
-N_BATCH <- 100L
-
-
-# Maximum number of reviews requested per batch.
-
-REVIEWS_PER_BATCH <- 100L
-
-
-# Steam review API endpoint.
-#i used paste0() to combine the base URL and the specific endpoint for getting app reviews from the Steam API. 
-# This allows for easy modification of the base URL or endpoint if needed in the future.
-# th
-#3 apis used 
-#What the game is — Steam Store API
-
-#How popular it appears to be — SteamSpy
-
-#What players say about it — Steam Reviews API
-
-reviews_endpoint <- paste0(
-  "https://api.steampowered.com/",
-  "IUserReviewsService/GetAppReviews/v1/"
-)
-
-#info on path of exile api endpoint:
-# https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/?appid=238960&....
-
-store_endpoint <- paste0(
-  "https://store.steampowered.com/api/appdetails/"
-)
-
-
-# SteamSpy API endpoint.
-
+#the three apis as defined before
+reviews_endpoint  <- "https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/"
+store_endpoint    <- "https://store.steampowered.com/api/appdetails/"
 steamspy_endpoint <- "https://steamspy.com/api.php"
 
 
-# 4. Create output folder and file paths
+# Output files 
+output_folder <- file.path("01_data", "raw")  # relative to the working directory!
+dir.create(output_folder, recursive = TRUE, showWarnings = FALSE) #create folders if they dont exist
 
-print("Current working directory:")
-print(getwd())
+output_path <- function(file_name) file.path(output_folder, file_name)
 
-
-output_folder <- file.path(
-  "01_data",
-  "raw"
-)
-
-
-# Create the output folder if it does not already exist.
-
-dir.create(
-  output_folder,
-  recursive = TRUE,
-  showWarnings = FALSE
-)
+# avoid overwrite after more than 1st run
+if (!INSPECT_ONLY &&
+    file.exists(output_path("gamereviews.RData")) &&
+    !OVERWRITE) {
+  stop("Saved reviews found. Set OVERWRITE <- TRUE to replace them.")
+}
 
 
-# Complete file paths.
-#for each dataset, we create two file paths: 
-#one for the RData format and one for the CSV format.
-
-#The SteamSpy top-100-games dataset- in r.data and csv formats
-top100_rdata_file <- file.path(
-  output_folder,
-  "top100.RData"
-)
-
-top100_csv_file <- file.path(
-  output_folder,
-  "top100.csv"
-)
-
-#here, we create file paths for the gamedetails dataset in RData format,
-#Official Path of Exile details from the Steam Store API
-gamedetails_rdata_file <- file.path(
-  output_folder,
-  "gamedetails.RData"
-)
-
-#A smaller summary of important game information -in both formats
-gamesummary_rdata_file <- file.path(
-  output_folder,
-  "gamesummary.RData"
-)
-
-gamesummary_csv_file <- file.path(
-  output_folder,
-  "gamesummary.csv"
-)
-
-#here, we create file paths for the gamereviews dataset in both RData and CSV formats.
-gamereviews_rdata_file <- file.path(
-  output_folder,
-  "gamereviews.RData"
-)
-
-gamereviews_csv_file <- file.path(
-  output_folder,
-  "gamereviews.csv"
-)
-
-#The overall review summary returned by Steam - in  both formats
-query_summary_rdata_file <- file.path(
-  output_folder,
-  "query_summary.RData"
-)
-
-query_summary_csv_file <- file.path(
-  output_folder,
-  "query_summary.csv"
-)
-
-# Inspect API responses
-
-# A. Steam Store API
-
-store_response <- GET(
-  store_endpoint,
-  query = list(
-    appids = GAME_ID
+# Helper functions 
+# Send a request and turn the JSON answer into a nested list.
+get_json <- function(url, query) {
+  response <- GET(
+    url,
+    query = query,
+    user_agent("steam-review-analysis/1.0"),
+    timeout(30)  # give up if there is no answer after 30 seconds
   )
-)
+  stop_for_status(response)  # for  HTTP error such as 404 or 500
 
-stop_for_status(store_response)
+  text <- content(response, as = "text", encoding = "UTF-8")
+  fromJSON(text, simplifyVector = FALSE)  # keep the nested list structure
+}
 
-store_data <- content(
-  store_response,
-  as = "parsed"
-)
-
-cat("\n STORE API \n")
-cat("Top-level names:\n")
-print(names(store_data))
-
-cat("\nStructure of store_data:\n")
-str(store_data, max.level = 3)
-
-cat("\nNames inside the game ID:\n")
-print(names(store_data[[as.character(GAME_ID)]]))
-
-cat("\nNames inside the game data:\n")
-print(
-  names(
-    store_data[[as.character(GAME_ID)]][["data"]]
+# Request one page of reviews. This service expects its settings as one JSON string.
+get_review_page <- function(cursor, per_page) {
+  settings <- list(
+    appid         = GAME_ID,
+    filter        = 1L,               # 1 means most recent
+    languages     = list("english"),  # must be a list also english
+    purchase_type = 1L,               # all purchases
+    cursor        = cursor,           # "*" means the first page
+    num_per_page  = per_page
   )
-)
+  input <- toJSON(settings, auto_unbox = TRUE)
+  get_json(reviews_endpoint, list(input_json = input))$response
+}
+
+# Return a field, or NA if it is missing.
+get_value <- function(object, field) {
+  value <- object[[field]]
+  if (length(value) == 0) NA else value
+}
+
+# Join several values into one string,
+collapse_values <- function(values) {
+  if (length(values) == 0) return(NA_character_)
+  paste(unlist(values), collapse = "; ") #use unlist because , convert list to vector
+}
 
 
-# B. Steam Reviews API
+# Request game information -
+store_data <- get_json(store_endpoint, list(appids = GAME_ID))
 
-reviews_response <- GET(
-  reviews_endpoint,
-  query = list(
-    appid = GAME_ID,
-    json = 1,
-    language = "all",
-    filter = "recent",
-    num_per_page = 10
-  )
-)
-
-stop_for_status(reviews_response)
-
-reviews_data <- content(
-  reviews_response,
-  as = "parsed"
-)
-
-cat("\n REVIEWS API \n")
-cat("Top-level names:\n")
-print(names(reviews_data))
-
-cat("\nStructure of reviews_data:\n")
-str(reviews_data, max.level = 3)
-
-
-# C. SteamSpy API
-
-steamspy_response <- GET(
+steamspy_game <- get_json(
   steamspy_endpoint,
-  query = list(
-    request = "appdetails",
-    appid = GAME_ID
+  list(request = "appdetails", appid = GAME_ID)
+)
+
+# just inspect or look at the structure of the responses without downloading everything.
+if (INSPECT_ONLY) {
+  str(store_data, max.level = 3)
+  str(steamspy_game, max.level = 2)
+  str(get_review_page("*", 5L), max.level = 3)
+  stop("Inspection finished. Set INSPECT_ONLY <- FALSE to collect the data.")
+}
+
+game_key <- as.character(GAME_ID)  # the Store API uses the ID as a text key
+
+#  the Store can answer normally but still report no game data.
+if (!isTRUE(store_data[[game_key]]$success)) {
+  stop("The Steam Store did not return game details.")
+}
+gamedetails <- store_data[[game_key]]$data
+
+
+#  SteamSpy top 100 games 
+
+# Used to compare Path of Exile with other games. It may not be in this list.
+top100_list <- get_json(steamspy_endpoint, list(request = "top100forever"))
+
+text_fields   <- c("name", "developer", "publisher", "owners", "score_rank")
+number_fields <- c("appid", "average_forever", "average_2weeks",
+                   "median_forever", "median_2weeks", "ccu", "price",
+                   "initialprice", "discount", "positive", "negative")
+
+# Turn one game into one row.
+convert_one_game <- function(game) {
+  text_part <- lapply(setNames(nm = text_fields),
+                      function(f) as.character(get_value(game, f)))
+  number_part <- lapply(setNames(nm = number_fields),
+                        function(f) as.numeric(get_value(game, f)))
+  data.frame(c(text_part, number_part))
+}
+
+top100 <- do.call(rbind, lapply(top100_list, convert_one_game)) #do.call úsed to combine rows
+rownames(top100) <- NULL
+
+top100$appid        <- as.integer(top100$appid) #initial is a string
+top100$price        <- top100$price / 100         # cents to dollars, initial data is in cents
+top100$initialprice <- top100$initialprice / 100
+
+
+# Game summary 
+genre_names <- collapse_values(
+  lapply(gamedetails$genres, function(genre) genre$description)
+)
+
+#Create a data frame containing game information
+gamesummary <- data.frame(
+  appid             = GAME_ID,
+  name              = as.character(get_value(gamedetails, "name")),
+  type              = as.character(get_value(gamedetails, "type")),
+  required_age      = as.character(get_value(gamedetails, "required_age")),  # text: may be "17+"
+  is_free           = as.logical(get_value(gamedetails, "is_free")),
+  developers        = collapse_values(gamedetails$developers),
+  publishers        = collapse_values(gamedetails$publishers),
+  genres            = genre_names,
+  release_date      = as.character(get_value(gamedetails$release_date, "date")),
+  coming_soon       = as.logical(get_value(gamedetails$release_date, "coming_soon")),
+  short_description = as.character(get_value(gamedetails, "short_description")),
+  total_recs_store  = as.integer(get_value(gamedetails$recommendations, "total")),
+  owners_steamspy   = as.character(get_value(steamspy_game, "owners"))
+)
+
+
+# Collect reviews -
+# Turn one review into one row.
+convert_one_review <- function(review) {
+  author <- review$author
+
+  data.frame( #Convert review fields to appropriate data types
+    recommendationid    = as.character(get_value(review, "recommendationid")),
+    review              = as.character(get_value(review, "review")),
+    voted_up            = as.logical(get_value(review, "voted_up")),
+    votes_up            = as.integer(get_value(review, "votes_up")),
+    votes_funny         = as.integer(get_value(review, "votes_funny")),
+    weighted_vote_score = as.numeric(get_value(review, "weighted_vote_score")),
+    timestamp_created   = as.numeric(get_value(review, "timestamp_created")),
+    timestamp_updated   = as.numeric(get_value(review, "timestamp_updated")),
+    author_steamid                 = as.character(get_value(author, "steamid")),
+    author_num_games_owned         = as.integer(get_value(author, "num_games_owned")),  # This field was missing in the API responses collected.
+    author_num_reviews             = as.integer(get_value(author, "num_reviews")),
+    author_playtime_forever        = as.numeric(get_value(author, "playtime_forever")),  # minutes
+    author_playtime_last_two_weeks = as.numeric(get_value(author, "playtime_last_two_weeks")),
+    author_playtime_at_review      = as.numeric(get_value(author, "playtime_at_review")),
+    author_last_played             = as.numeric(get_value(author, "last_played"))
   )
-)
+}
 
-stop_for_status(steamspy_response)
+cursor        <- "*"
+all_batches   <- list()
+query_summary <- NULL
 
-steamspy_data <- content(
-  steamspy_response,
-  as = "parsed"
-)
+for (batch in seq_len(N_BATCH)) {
+  page <- get_review_page(cursor, REVIEWS_PER_BATCH)
 
-cat("\n STEAMSPY API \n")
-cat("Top-level names:\n")
-print(names(steamspy_data))
+  # Steam sends the overall totals with the first page only.
+  if (batch == 1) query_summary <- page$query_summary
 
-cat("\nStructure of steamspy_data:\n")
-str(steamspy_data, max.level = 3)
+  # This stops the loop only, not the script: there are no more reviews.
+  if (length(page$reviews) == 0) break
+
+  all_batches[[batch]] <- do.call(rbind, lapply(page$reviews, convert_one_review))
+
+  if (batch %% 10 == 0) message("Pages downloaded: ", batch)
+
+  # Also leaves the loop only: there is no new page to move to.
+  if (is.null(page$cursor) || page$cursor %in% c("", cursor)) break
+
+  cursor <- page$cursor
+  Sys.sleep(1)  # pause between requests to be polite to the server
+}
+
+# nothing is downloaded- add astop
+if (length(all_batches) == 0) stop("No reviews were collected.")
+
+gamereviews <- do.call(rbind, all_batches)
+
+# A review can appear twice if new ones arrive while we are paging.
+gamereviews <- gamereviews[!duplicated(gamereviews$recommendationid), ]
+rownames(gamereviews) <- NULL
+
+# Convert Unix seconds to UTC date-times. A value of 0 means "no date".
+for (column in c("timestamp_created", "timestamp_updated", "author_last_played")) {
+  seconds <- gamereviews[[column]]
+  seconds[which(seconds == 0)] <- NA
+  gamereviews[[column]] <- as_datetime(seconds, tz = "UTC")
+}
+
+# Add review totals to the summary 
+# These totals describe all matching reviews, not only the downloaded ones.
+gamesummary$total_reviews_steam  <- as.integer(get_value(query_summary, "total_reviews"))
+gamesummary$total_positive_steam <- as.integer(get_value(query_summary, "total_positive"))
+gamesummary$total_negative_steam <- as.integer(get_value(query_summary, "total_negative"))
+gamesummary$review_score_desc    <- as.character(get_value(query_summary, "review_score_desc"))
 
 
-# Stop before the rest of the script
+#  Save everything now to 01_data/raw
+write_table <- function(data, file_name) {
+  write.csv(data, output_path(file_name), row.names = FALSE, na = "")
+}
 
-stop(
-  "Inspection finished. "
-)
+save(top100, file = output_path("top100.RData"))
+save(gamedetails, steamspy_game, file = output_path("gamedetails.RData"))
+save(gamesummary, file = output_path("gamesummary.RData"))
+save(gamereviews, query_summary, file = output_path("gamereviews.RData"))
+save(query_summary, file = output_path("query_summary.RData"))
 
+write_table(top100, "top100.csv")
+write_table(gamesummary, "gamesummary.csv")
+write_table(gamereviews, "gamereviews.csv")
+write_table(as.data.frame(query_summary), "query_summary.csv")
+
+message("Done. ", nrow(gamereviews), " reviews saved in ", output_folder)
