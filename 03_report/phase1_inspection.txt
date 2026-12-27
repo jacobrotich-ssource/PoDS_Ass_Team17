@@ -1,0 +1,611 @@
+PHASE I — DATASET INSPECTION REPORT
+=
+
+Reviews loaded: 9999 
+Columns: 15 
+Usable reviews: 9952 
+Spam candidates: 10 
+Spam candidates as percentage of usable reviews: 0.1 %
+
+Signal summary:
+repeated_text very_short_review contains_link promotional_language high_risk medium_risk low_risk no_signal
+1718 1974 10 0 0 10 2398 7544
+
+Score summary:
+spam_score spam_risk n
+0 none 7544
+2 low 1294
+1 low 1104
+3 medium 10
+
+========================================
+TOP 10 HIGHEST-SCORING SPAM CANDIDATES
+========================================
+recommendationid review spam_score score_percentage spam_risk repeated_text very_short_review contains_link promotional_language
+237711959 100% Achievement Reviews
+3653h to 100%
+5 missable/3 multiplayer
+10/10 skill
+10/10 grind
+4/10 tedium
+10/10 overall
+
+This is one of those games where you don't go into it with the goal of 100% achievements. There are many luck based achievements and hardcore achievements. Even if your goal was 100% achievements from the first step, it would probably take thousands of hours. That being said, this game will absolutely hook you and you will probably spend thousands of hours in game. Some achievements are extremely difficult and some require coordinating dead content with other players (pvp). Still sane exile?
+
+Follow for more 100% Achievement Reviews: https://store.steampowered.com/curator/46583704-100%2525-Achievement-Reviews/ 3 30 medium FALSE FALSE TRUE FALSE
+236763531 [H1]So what's it about?[/H1]
+In POE you are a criminal sentenced to death but instead shipped to the cursed continent of Wraeclast. You start with nothing and end up fighting Gods and other divine being. But to get there you will go through many beautifully crafted levels with many systems. At first it is intimidating and for your first run I highly recommend using a guide from for example [url=https://mobalytics.gg/poe/builds] Mobalytics [/url].
+
+POE is an older game but can be measured against new releases as it has received and continues to receive updated. I've been an avid fan of Diablo and Diablo 2 since they were released (I was one of the first in D2 in Europe to hit lvl 99 back in the day). D3 was OK but not what I was looking into an ARPG and I've avoided D4 ever since the "don't you have phones" and all of the monetization; it's clear the Blizzard of old is no longer there.
+
+POE is F2P but it doesn't mean P2W. Every couple of months new supporter packs are released that are time limited. But they are just cosmetics and the game comes with plenty. Only buy those if you want to support the developers. At most you probably spend about £30 to make your life easier with more inventory tabs but only gets those after you've played the game for a while and it's still not required for the first play through but it will help a lot managing all the loot you collect later on. Consider the campaign the trial or demo version to see if the game is for you.
+
+You pick one of the available 7 classes when you start the game. As you progress you can then further specialise the class in the direction you like. There is so much to choose from that it will keep you busy for a long time. 
+
+The campaign has 10 acts and those are really just the tutorial to avoid overloading you with the many systems POE has. After that the real game begins and it's all about completing maps at an increased difficulty for better rewards. Following that you arrive at the real end-game. It's a big game for sure :-).
+
+It's great solo but multiplayer is good too. There is even PVP if you're interested in that. 
+
+[H1]The good[/H1]
+It has the most extensive systems I have ever seen in any ARPG. Just the skill tree alone is massive. This allows for a lot of experimentation to find the ideal setup. Your class is just a starting point and you can adjust how you feel fit.
+
+I love the voice acting, the enemies and the graphical effects; GGG voice actors and artists are some of the best in class. 
+
+There are many different leagues you can play (comparable to seasons in other games), including hard core and you can build even your own if you feel like.
+
+The developers play their game and there are frequent updates. Tournaments are organised and if you watch them on Twitch you even get nice stuff from time to time.
+
+The inner loot goblin is always satisfied when doing one of the many side activities in game. There is so much to collect and there is a variation of activities to keep it all fresh. 
+
+You have your own hideout that you can decorate as you please. Later this becomes your central hub.
+
+There is in-game trading with other players and multiplayer is supported. There is also a [url= https://www.pathofexile.com/trade ]trade post [/url] where you can buy and sell items you want or find.
+The game plays really fast at times - much higher speed than D2; which is great it’s a constant adrenaline rush. The drawback is if your build has a weakness there is little room for error on the high end levels as it leaves you with little time to counter act.
+
+[H1]The not so good[/H1]
+There is definitely a deep learning curve hence I advise using a guide for the first play through so you get an understanding of the basics. 
+
+End game (lvl 90 - 100) can be really challenging depending on your build. Some require expensive (as in rare items they are player trade) to be effective and the AI will relentlessly punish you if you have a weak build to the point you want to give up. 
+
+To counter this you probably want to start with a character that is less depended on gear and more on skills which are easier to come by. A second build could be one that is more depending on gear as you can use the first character to farm where necessary. In general: ranged class / skills are easier than melee especially later in the game.
+
+For every new character you create you need to go through all 10 acts of the campaign; thankfully because of the stash, your hideout and all the other different game modes, including the progress in the second part (Atlas) is account wide it's not a major issue but it would be better if you would be given the option to skip the whole campaign after the first time that you've completed it (similar to like GW2 for example).
+
+I disapprove of the lootbox mechanic introduced every season. It's not required, it's not in your face but it can cause serious issues for people that are vulnerable to gambling addiction. The positive maybe is that all the loot from the loot boxes are released later in the MTX store but still it should not be in the game.
+
+[H1]The DLCs[/H1]
+There are no DLCs other than supporter packs that only add cosmetics to the game. There is a microtransactions (MTX) store to buy cosmetics and QoL items. If you want to get any of those wishlist them and wait for a sale (every couple of weeks). Note that some of the MTX from POE is compatible with POE2 in particular most of the inventory tabs. 
+
+[H1]Summary[/H1]
+The best time to plant a tree was 20 years ago, the second best time is now. This is true for POE. I wish I had discovered it earlier but I'm happy I did eventually. If you're into ARPG it's one of the best games to get. Highly recommended. 3 30 medium FALSE FALSE TRUE FALSE
+231733276 It's a really good game, until the point that a league ends, even if you play standard like I was you are still impacted, logged in to find my atlas totally reset, thinking it was a bug, log out, back in nope, all progress on the end game mapping system totally gone.
+
+The only way, not to have that happen, is you have to progress far enough in the  leagues time frame to beat one of the maga bosses to have them drop something called a void stone, then you can have your progress back.
+
+The end game design seemed smart, Atlas lets you put points into things you want to do in the end game maps, avoiding mechanics you don't like I think that's a brilliant idea. 
+
+The fact even standard players are reset and not being reset is locked behind a timed gate of the season, ruines the whole purpose of enjoyment for me
+
+https://www.poewiki.net/wiki/Atlas_of_Worlds#League_progress_transfer 3 30 medium FALSE FALSE TRUE FALSE
+223059069 Be very wary with microtransactions! Been wanting to spruce up my hideout.  Saw the "Divergence Environmental Effect" and it looks really cool for only 40 coins. Pretty good deal, right?  This would look really awesome if I put a couple in this one spot, or maybe put a few of these around my hideout.  NOPE!  You can only use ONE. ONE AND DONE! No where on the description does it say you can only put down one. The in-game Preview that links you to a YouTube vid (https://www.youtube.com/watch?v=jbhwhHMpbuI) of the "Divergence Environmental Effect" is clearly being used in more than one area as an example of what you can do with it.  This is very misleading and deceitful. 
+Now I am extremely hesitant to buy any more cosmetics. There is some really cool stuff in your store but is the next cosmetic a one use only?   I've been enjoying this game but what the heck GGG. 3 30 medium FALSE FALSE TRUE FALSE
+220010192 [h1] Exception [/h1]
+Metadata/Items/Belts/ApprenticeWizardBook/attachments/Bookheld.ao cannot be attached to
+Metadata/Items/Belts/ApprenticeWizardBook/ApprenticeWizardBookStrDex.ao at invalid bone R_thigh_intBnd
+
+[url=https://www.youtube.com/watch?v=dQw4w9WgXcQ] OK 3 30 medium FALSE FALSE TRUE FALSE
+218834148 [dan]
+Why Path of Exile is So Good // REVIEW
+https://youtu.be/-Qgf32lNLik
+
+[Emperor Bebop]
+Is Path of Exile Worth Playing in 2025? - PoE
+https://youtu.be/_ukIVnXUSVY
+
+[Medieval Marty]
+Is Path Of Exile 1 Worth Playing As a New Player? This League Is The PERFECT Time To Start
+https://youtu.be/6j_8yguVm5E 3 30 medium FALSE FALSE TRUE FALSE
+215576575 ---{ [b]Gameplay[/b] }---
+☑ Excellent!
+☐ Very Good!
+☐ Good!
+☐ It's just gameplay!
+☐ Mehh!
+☐ Watch paint dry instead!
+
+---{ [b]Graphics[/b] }---
+☐ Reality looks disappointingly ugly in comparison!
+☐ Gorgeous!
+☑ Good!
+☐ Decent!
+☐ Bad!
+☐ Bus Simulator 16 Ultra Low settings!
+☐ $1 Budget game!
+
+---{ [b]Audio[/b] }---
+☐ Eargasm!
+☑ Very good!
+☐ Good!
+☐ Manageable!
+☐ Bad!
+☐ My ears!
+
+---{ [b]Audience[/b] }---
+☐ Fresh out the womb & up!
+☐ 8 & up!
+☐ 13 & up!
+☑ 18 & up!
+☐ 30 & up!
+☐ 60 & up!
+☐ You will never be old enough!
+
+---{ [b]PC Requirements[/b] }---
+☐ Potato!
+☐ Smart toaster!
+☑ Decent!
+☐ Fast!
+☐ Ask your employer if they can give you a 500% pay raise!
+☐ Invest in a Quantum computer!
+☐ Get into a rocket flying at 50% the speed of light. Wait 3 months, return to Earth, then play the game!
+
+---{ [b]Game Size[/b] }---
+☐ Floppy Disk!
+☐ Old Fashioned!
+☑ Workable!
+☐ Big!
+☐ Will eat 20% of your 4TB drive!
+☐ You will want an entire drive just to hold it!
+☐ Ask Google if they have a spare mega-datacenter!
+☐ You will need to invest in a black hole to hold all the data!
+
+---{ [b]Difficulty[/b] }---
+☐ Just press 'W'!
+☐ Easy!
+☐ Easy to learn / Hard to master!
+☐ Significant brain usage!
+☑ Difficult!
+☐ Learned to code in Brainfuck and wrote a whole OS in it! Playing this game is the hardest thing I have done in my life!
+
+---{ [b]Grind[/b] }---
+☐ Nothing to grind!
+☐ Only if u care about leaderboards/ranks!
+☐ It isn't necessary to progress!
+☐ Average paid game!
+☐ Average Free-To-Play game!
+☐ You'll need to clone yourself!
+☑ Invent anti-aging technology and time travel!
+☐ WarThunder!
+
+---{ [b]Story[/b] }---
+☐ No Story!
+☐ Some lore!
+☐ Average!
+☑ Good!
+☐ Lovely!
+☐ It'll replace your life!
+
+---{ [b]Game Time[/b] }---
+☐ The speed of light is slower!
+☐ Short!
+☐ Average!
+☑ Long!
+☐ You'll die before this game runs out of content!
+
+---{ [b]Price[/b] }---
+☑ Worth the price!
+☐ If it's on sale!
+☐ If you find some spare money behind the couch!
+☐ Not recommended!
+☐ Burning your money is better!
+
+---{ [b]Bugs[/b] }---
+☐ Never heard of!
+☑ Minor bugs!
+☐ Can get annoying!
+☐ Cities: Skylines II at launch!
+☐ Developers showing off their bug implementation skills!
+☐ Cyberpunk 2077 at launch!
+
+---{ [b]? / 10[/b] }---
+☐ 1!
+☐ 2!
+☐ 3!
+☐ 4!
+☐ 5!
+☐ 6!
+☐ 7!
+☐ 8!
+☐ 9!
+☑ 10!
+
+---{ [b]Authors[/b] }---
+☑ [url=https://bigflubba.github.io/steam-review-template] Big Flubba [/url] 
+☑ [url=https://vojtastruhar.github.io/steam-review-template] Vojtěch Struhár [/url] 3 30 medium FALSE FALSE TRUE FALSE
+215071446 Use to love playing this game, and would still, but the game server is tooooo slowwww..... 3 30 medium FALSE FALSE TRUE FALSE
+199347503 https://www.stopkillinggames.com/ 3 30 medium FALSE FALSE TRUE FALSE
+197477741 https://www.youtube.com/shorts/edAg6qH9BCU 3 30 medium FALSE FALSE TRUE FALSE
+
+The displayed reviews represent 0.1% of all usable reviews.
+
+========================================
+TOP 10 REVIEW TEXT
+========================================
+
+----------------------------------------
+Rank: 1 
+ID: 237711959 
+Spam score: 3 / 10
+Score percentage: 30 %
+Risk: medium 
+Repeated text: FALSE 
+Very short: FALSE 
+Contains link: TRUE 
+Promotional language: FALSE 
+Review: 100% Achievement Reviews
+3653h to 100%
+5 missable/3 multiplayer
+10/10 skill
+10/10 grind
+4/10 tedium
+10/10 overall
+
+This is one of those games where you don't go into it with the goal of 100% achievements. There are many luck based achievements and hardcore achievements. Even if your goal was 100% achievements from the first step, it would probably take thousands of hours. That being said, this game will absolutely hook you and you will probably spend thousands of hours in game. Some achievements are extremely difficult and some require coordinating dead content with other players (pvp). Still sane exile?
+
+Follow for more 100% Achievement Reviews: https://store.steampowered.com/curator/46583704-100%2525-Achievement-Reviews/ 
+
+----------------------------------------
+Rank: 2 
+ID: 236763531 
+Spam score: 3 / 10
+Score percentage: 30 %
+Risk: medium 
+Repeated text: FALSE 
+Very short: FALSE 
+Contains link: TRUE 
+Promotional language: FALSE 
+Review: [H1]So what's it about?[/H1]
+In POE you are a criminal sentenced to death but instead shipped to the cursed continent of Wraeclast. You start with nothing and end up fighting Gods and other divine being. But to get there you will go through many beautifully crafted levels with many systems. At first it is intimidating and for your first run I highly recommend using a guide from for example [url=https://mobalytics.gg/poe/builds] Mobalytics [/url].
+
+POE is an older game but can be measured against new releases as it has received and continues to receive updated. I've been an avid fan of Diablo and Diablo 2 since they were released (I was one of the first in D2 in Europe to hit lvl 99 back in the day). D3 was OK but not what I was looking into an ARPG and I've avoided D4 ever since the "don't you have phones" and all of the monetization; it's clear the Blizzard of old is no longer there.
+
+POE is F2P but it doesn't mean P2W. Every couple of months new supporter packs are released that are time limited. But they are just cosmetics and the game comes with plenty. Only buy those if you want to support the developers. At most you probably spend about £30 to make your life easier with more inventory tabs but only gets those after you've played the game for a while and it's still not required for the first play through but it will help a lot managing all the loot you collect later on. Consider the campaign the trial or demo version to see if the game is for you.
+
+You pick one of the available 7 classes when you start the game. As you progress you can then further specialise the class in the direction you like. There is so much to choose from that it will keep you busy for a long time. 
+
+The campaign has 10 acts and those are really just the tutorial to avoid overloading you with the many systems POE has. After that the real game begins and it's all about completing maps at an increased difficulty for better rewards. Following that you arrive at the real end-game. It's a big game for sure :-).
+
+It's great solo but multiplayer is good too. There is even PVP if you're interested in that. 
+
+[H1]The good[/H1]
+It has the most extensive systems I have ever seen in any ARPG. Just the skill tree alone is massive. This allows for a lot of experimentation to find the ideal setup. Your class is just a starting point and you can adjust how you feel fit.
+
+I love the voice acting, the enemies and the graphical effects; GGG voice actors and artists are some of the best in class. 
+
+There are many different leagues you can play (comparable to seasons in other games), including hard core and you can build even your own if you feel like.
+
+The developers play their game and there are frequent updates. Tournaments are organised and if you watch them on Twitch you even get nice stuff from time to time.
+
+The inner loot goblin is always satisfied when doing one of the many side activities in game. There is so much to collect and there is a variation of activities to keep it all fresh. 
+
+You have your own hideout that you can decorate as you please. Later this becomes your central hub.
+
+There is in-game trading with other players and multiplayer is supported. There is also a [url= https://www.pathofexile.com/trade ]trade post [/url] where you can buy and sell items you want or find.
+The game plays really fast at times - much higher speed than D2; which is great it’s a constant adrenaline rush. The drawback is if your build has a weakness there is little room for error on the high end levels as it leaves you with little time to counter act.
+
+[H1]The not so good[/H1]
+There is definitely a deep learning curve hence I advise using a guide for the first play through so you get an understanding of the basics. 
+
+End game (lvl 90 - 100) can be really challenging depending on your build. Some require expensive (as in rare items they are player trade) to be effective and the AI will relentlessly punish you if you have a weak build to the point you want to give up. 
+
+To counter this you probably want to start with a character that is less depended on gear and more on skills which are easier to come by. A second build could be one that is more depending on gear as you can use the first character to farm where necessary. In general: ranged class / skills are easier than melee especially later in the game.
+
+For every new character you create you need to go through all 10 acts of the campaign; thankfully because of the stash, your hideout and all the other different game modes, including the progress in the second part (Atlas) is account wide it's not a major issue but it would be better if you would be given the option to skip the whole campaign after the first time that you've completed it (similar to like GW2 for example).
+
+I disapprove of the lootbox mechanic introduced every season. It's not required, it's not in your face but it can cause serious issues for people that are vulnerable to gambling addiction. The positive maybe is that all the loot from the loot boxes are released later in the MTX store but still it should not be in the game.
+
+[H1]The DLCs[/H1]
+There are no DLCs other than supporter packs that only add cosmetics to the game. There is a microtransactions (MTX) store to buy cosmetics and QoL items. If you want to get any of those wishlist them and wait for a sale (every couple of weeks). Note that some of the MTX from POE is compatible with POE2 in particular most of the inventory tabs. 
+
+[H1]Summary[/H1]
+The best time to plant a tree was 20 years ago, the second best time is now. This is true for POE. I wish I had discovered it earlier but I'm happy I did eventually. If you're into ARPG it's one of the best games to get. Highly recommended. 
+
+----------------------------------------
+Rank: 3 
+ID: 231733276 
+Spam score: 3 / 10
+Score percentage: 30 %
+Risk: medium 
+Repeated text: FALSE 
+Very short: FALSE 
+Contains link: TRUE 
+Promotional language: FALSE 
+Review: It's a really good game, until the point that a league ends, even if you play standard like I was you are still impacted, logged in to find my atlas totally reset, thinking it was a bug, log out, back in nope, all progress on the end game mapping system totally gone.
+
+The only way, not to have that happen, is you have to progress far enough in the  leagues time frame to beat one of the maga bosses to have them drop something called a void stone, then you can have your progress back.
+
+The end game design seemed smart, Atlas lets you put points into things you want to do in the end game maps, avoiding mechanics you don't like I think that's a brilliant idea. 
+
+The fact even standard players are reset and not being reset is locked behind a timed gate of the season, ruines the whole purpose of enjoyment for me
+
+https://www.poewiki.net/wiki/Atlas_of_Worlds#League_progress_transfer 
+
+----------------------------------------
+Rank: 4 
+ID: 223059069 
+Spam score: 3 / 10
+Score percentage: 30 %
+Risk: medium 
+Repeated text: FALSE 
+Very short: FALSE 
+Contains link: TRUE 
+Promotional language: FALSE 
+Review: Be very wary with microtransactions! Been wanting to spruce up my hideout.  Saw the "Divergence Environmental Effect" and it looks really cool for only 40 coins. Pretty good deal, right?  This would look really awesome if I put a couple in this one spot, or maybe put a few of these around my hideout.  NOPE!  You can only use ONE. ONE AND DONE! No where on the description does it say you can only put down one. The in-game Preview that links you to a YouTube vid (https://www.youtube.com/watch?v=jbhwhHMpbuI) of the "Divergence Environmental Effect" is clearly being used in more than one area as an example of what you can do with it.  This is very misleading and deceitful. 
+Now I am extremely hesitant to buy any more cosmetics. There is some really cool stuff in your store but is the next cosmetic a one use only?   I've been enjoying this game but what the heck GGG. 
+
+----------------------------------------
+Rank: 5 
+ID: 220010192 
+Spam score: 3 / 10
+Score percentage: 30 %
+Risk: medium 
+Repeated text: FALSE 
+Very short: FALSE 
+Contains link: TRUE 
+Promotional language: FALSE 
+Review: [h1] Exception [/h1]
+Metadata/Items/Belts/ApprenticeWizardBook/attachments/Bookheld.ao cannot be attached to
+Metadata/Items/Belts/ApprenticeWizardBook/ApprenticeWizardBookStrDex.ao at invalid bone R_thigh_intBnd
+
+[url=https://www.youtube.com/watch?v=dQw4w9WgXcQ] OK 
+
+----------------------------------------
+Rank: 6 
+ID: 218834148 
+Spam score: 3 / 10
+Score percentage: 30 %
+Risk: medium 
+Repeated text: FALSE 
+Very short: FALSE 
+Contains link: TRUE 
+Promotional language: FALSE 
+Review: [dan]
+Why Path of Exile is So Good // REVIEW
+https://youtu.be/-Qgf32lNLik
+
+[Emperor Bebop]
+Is Path of Exile Worth Playing in 2025? - PoE
+https://youtu.be/_ukIVnXUSVY
+
+[Medieval Marty]
+Is Path Of Exile 1 Worth Playing As a New Player? This League Is The PERFECT Time To Start
+https://youtu.be/6j_8yguVm5E 
+
+----------------------------------------
+Rank: 7 
+ID: 215576575 
+Spam score: 3 / 10
+Score percentage: 30 %
+Risk: medium 
+Repeated text: FALSE 
+Very short: FALSE 
+Contains link: TRUE 
+Promotional language: FALSE 
+Review: ---{ [b]Gameplay[/b] }---
+☑ Excellent!
+☐ Very Good!
+☐ Good!
+☐ It's just gameplay!
+☐ Mehh!
+☐ Watch paint dry instead!
+
+---{ [b]Graphics[/b] }---
+☐ Reality looks disappointingly ugly in comparison!
+☐ Gorgeous!
+☑ Good!
+☐ Decent!
+☐ Bad!
+☐ Bus Simulator 16 Ultra Low settings!
+☐ $1 Budget game!
+
+---{ [b]Audio[/b] }---
+☐ Eargasm!
+☑ Very good!
+☐ Good!
+☐ Manageable!
+☐ Bad!
+☐ My ears!
+
+---{ [b]Audience[/b] }---
+☐ Fresh out the womb & up!
+☐ 8 & up!
+☐ 13 & up!
+☑ 18 & up!
+☐ 30 & up!
+☐ 60 & up!
+☐ You will never be old enough!
+
+---{ [b]PC Requirements[/b] }---
+☐ Potato!
+☐ Smart toaster!
+☑ Decent!
+☐ Fast!
+☐ Ask your employer if they can give you a 500% pay raise!
+☐ Invest in a Quantum computer!
+☐ Get into a rocket flying at 50% the speed of light. Wait 3 months, return to Earth, then play the game!
+
+---{ [b]Game Size[/b] }---
+☐ Floppy Disk!
+☐ Old Fashioned!
+☑ Workable!
+☐ Big!
+☐ Will eat 20% of your 4TB drive!
+☐ You will want an entire drive just to hold it!
+☐ Ask Google if they have a spare mega-datacenter!
+☐ You will need to invest in a black hole to hold all the data!
+
+---{ [b]Difficulty[/b] }---
+☐ Just press 'W'!
+☐ Easy!
+☐ Easy to learn / Hard to master!
+☐ Significant brain usage!
+☑ Difficult!
+☐ Learned to code in Brainfuck and wrote a whole OS in it! Playing this game is the hardest thing I have done in my life!
+
+---{ [b]Grind[/b] }---
+☐ Nothing to grind!
+☐ Only if u care about leaderboards/ranks!
+☐ It isn't necessary to progress!
+☐ Average paid game!
+☐ Average Free-To-Play game!
+☐ You'll need to clone yourself!
+☑ Invent anti-aging technology and time travel!
+☐ WarThunder!
+
+---{ [b]Story[/b] }---
+☐ No Story!
+☐ Some lore!
+☐ Average!
+☑ Good!
+☐ Lovely!
+☐ It'll replace your life!
+
+---{ [b]Game Time[/b] }---
+☐ The speed of light is slower!
+☐ Short!
+☐ Average!
+☑ Long!
+☐ You'll die before this game runs out of content!
+
+---{ [b]Price[/b] }---
+☑ Worth the price!
+☐ If it's on sale!
+☐ If you find some spare money behind the couch!
+☐ Not recommended!
+☐ Burning your money is better!
+
+---{ [b]Bugs[/b] }---
+☐ Never heard of!
+☑ Minor bugs!
+☐ Can get annoying!
+☐ Cities: Skylines II at launch!
+☐ Developers showing off their bug implementation skills!
+☐ Cyberpunk 2077 at launch!
+
+---{ [b]? / 10[/b] }---
+☐ 1!
+☐ 2!
+☐ 3!
+☐ 4!
+☐ 5!
+☐ 6!
+☐ 7!
+☐ 8!
+☐ 9!
+☑ 10!
+
+---{ [b]Authors[/b] }---
+☑ [url=https://bigflubba.github.io/steam-review-template] Big Flubba [/url] 
+☑ [url=https://vojtastruhar.github.io/steam-review-template] Vojtěch Struhár [/url] 
+
+----------------------------------------
+Rank: 8 
+ID: 215071446 
+Spam score: 3 / 10
+Score percentage: 30 %
+Risk: medium 
+Repeated text: FALSE 
+Very short: FALSE 
+Contains link: TRUE 
+Promotional language: FALSE 
+Review: Use to love playing this game, and would still, but the game server is tooooo slowwww..... 
+
+----------------------------------------
+Rank: 9 
+ID: 199347503 
+Spam score: 3 / 10
+Score percentage: 30 %
+Risk: medium 
+Repeated text: FALSE 
+Very short: FALSE 
+Contains link: TRUE 
+Promotional language: FALSE 
+Review: https://www.stopkillinggames.com/ 
+
+----------------------------------------
+Rank: 10 
+ID: 197477741 
+Spam score: 3 / 10
+Score percentage: 30 %
+Risk: medium 
+Repeated text: FALSE 
+Very short: FALSE 
+Contains link: TRUE 
+Promotional language: FALSE 
+Review: https://www.youtube.com/shorts/edAg6qH9BCU 
+
+Promotional candidates: 0 
+
+Reviews with no warning signals: 7544 
+
+Sample of normal reviews:
+recommendationid review spam_score spam_risk
+226252662 melhor jogo 0 none
+225699930 The vision is trash. 0 none
+228681291 Joe
+
+
+
+
+
+
+
+...
+
+
+
+
+
+
+
+
+
+
+
+
+..mama 0 none
+240593408 I destress by playing this game. Diablo 4 without the huge price. *idk anything pvp* 0 none
+212741681 Game gets boring in time once you get to a certain point of it , yes it has depth , but once you figure that out , it gets repetitive and blant , the joy of having loot and no loot also happens often , one league they give you a bugged mechanics that you need to abuse early as they tend to patch them in weeks time , but if you find it too late , ur loss and back to grinding for that 1 chaos orb , i got way more hours than on steam and talking from my own experience , some like this kind of a gameplay , but some will hate it, but other than that been fun game , but time to step out of it and let ggg burn it down , so they can make room for PoE 2 , as seems thats their choice of being the main game now . 0 none
+222170940 150 hours of gameplay and absolutely nothing to show for it, i still suck :D 0 none
+231233854 Bro its GG, lost all my loot at level 2 on the new lampadaire mecanic :((((((((( 0 none
+234537043 its great,the ten act campaign serves as a endless tutorial,at the endgame you realize that your build is completely useless,at the 1500 hr mark you realize that a build guide is absolutely needed but you still dont use one seeing that you have been playing rpgs your whole life,at the 1600 mark you finally cave and learn how to use path of building,wich in turn shows you how bad your build is,you then reluctantly look at other builds just to see what you have been doing wrong,you then realize that your tree was actually done very well all this time and that after all of this , you need be able to either craft or buy mirror tear gear.Honestly one of the best arpgs out there.
+ 0 none
+220326381 poe 2 sucks 0 none
+207340082 Extremely detailed, rewards those who persevere the first 100 hours (where you're stumbling about just trying things out). Extremely addictive, endless replayability. 0 none
+207201588 i would recommend it if u r jobeless + want to do a college diploma in a game. 0 none
+208186807 Amazing game play, I try not to play it too much because I want the experience of going through from start to finish when it finally is completed by the devs, but so far, Uber reccomended 0 none
+220089390 cant even play, bring chris back 0 none
+209335230 Yes very complicated game with way too much stuff, maybe developers could make it little bit clear for beginners, maybe adding more hints and tips such as visiuals of skills... But after you read tons of stuff and hours of googling, game gets better :) 8.5/10 ... very good artworks ... I really hope PoE 2 will be much better... 0 none
+198266082 Fix your servers. The game is unplayable. 0 none
+231829994 Enter game.
+Find Big Axe.
+Jump and scream.
+Pound on Ground.
+Unga Bunga. 0 none
+223544207 this game will satisfy your gambling wet dreams.
+Play with caution - ADHD people will get addicted. 0 none
+208255560 You get big damage, get tanky and then wait for next league, epic game 10/10 0 none
+208055677 I've gone through 3 relationships and have 6 baby mommas. the only thing that has stayed and has given me a good time is path of exile. definitely recommend. 0 none
+237137487 can't believe I was exiled, 0/5. 0 none
+oper 1 step mutate [training] 
+oper 2 step tokenize [training] 
+oper 3 step stopwords [training] 
+oper 4 step tokenfilter [training] 
+oper 5 step tfidf [training] 
+oper 6 step zv [training] 
+The retained training set is ~ 76.07 Mb  in memory.
+
+
+Processed text dimensions:
+Rows: 9952 Columns: 1000 
+
+Preprocessing completed successfully.
