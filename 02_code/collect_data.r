@@ -63,7 +63,7 @@ get_review_page <- function(cursor, per_page) {
     filter        = 1L,               # 1 means most recent
     languages     = list("english"),  # must be a list also english
     purchase_type = 1L,               # all purchases
-    cursor        = cursor,           # "*" means the first page
+    cursor        = cursor,           # "*" means the first page - cursor based pagination
     num_per_page  = per_page
   )
   input <- toJSON(settings, auto_unbox = TRUE)
@@ -203,7 +203,7 @@ for (batch in seq_len(N_BATCH)) {
   if (is.null(page$cursor) || page$cursor %in% c("", cursor)) break
 
   cursor <- page$cursor
-  Sys.sleep(1)  # pause between requests to be polite to the server
+  Sys.sleep(1)  # pause between requests to be polite to the server, reduce freq of unnecessary requests,
 }
 
 # nothing is downloaded- add astop
