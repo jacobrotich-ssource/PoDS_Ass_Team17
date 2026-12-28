@@ -1,0 +1,184 @@
+DATA CLEANING REPORT - Path of Exile reviews
+Protect verified gaming vocabulary: TRUE
+Original review is preserved. review_clean is the course text.
+review_api and review_sentiment are columns on exactly the same rows.
+Language_flag is a non-Latin-script heuristic, not language detection.
+Spam flags are screening indicators, not verified spam.
+Emoji labels and ratings are heuristics, not sentiment ground truth.
+
+A. Observation attrition
+                 step    n percent_initial
+            collected 9999          100.00
+         duplicate ID    0            0.00
+         missing text   47            0.47
+ empty after cleaning  745            7.45
+         final sample 9207           92.08
+
+B. Cleaning transformations
+   pipeline                                      operation reviews_affected
+ assignment                    extract rating (nonmissing)              269
+ assignment                       apostrophes and encoding              156
+ assignment                               delete non-ASCII              402
+ assignment                            URLs and formatting               70
+ assignment                               repeated letters              151
+ assignment                                   contractions             1860
+ assignment                                 gaming aliases              448
+ assignment                                 delete numbers             2335
+ assignment                           punctuation, symbols             6147
+ assignment                             new lines and tabs             1510
+ assignment                                   extra spaces             6522
+ assignment                               single character               61
+ assignment                                   spell filter             2477
+ assignment                                      lowercase             6373
+ assignment stopwords, except not / final single character             7053
+   enhanced                            Unicode punctuation              155
+   enhanced            Unicode compatibility normalisation               38
+   enhanced                                  HTML entities                0
+   enhanced                     Unrecognised HTML entities                0
+   enhanced                         Punctuation and spaces              131
+   enhanced                                   HTML removal                2
+   enhanced                                 BBCode removal               53
+   enhanced                                    URL removal                6
+   enhanced                                  Email removal                1
+   enhanced                                Mention removal                1
+   enhanced                        Unticked template boxes                4
+   enhanced                       Separators and ASCII art               32
+   enhanced                           Steam-censored words                0
+   enhanced                                       Hashtags                4
+   enhanced                            Emoticon processing              232
+   enhanced                               Emoji processing               69
+   enhanced                                    Line breaks             1510
+   enhanced                                      Lowercase             6659
+   enhanced                          Contraction expansion             1865
+   enhanced                        Profanity normalisation               36
+   enhanced                            Slang normalisation             1892
+   enhanced                               Repeated letters              120
+   enhanced                            Spelling correction               59
+   enhanced                         Accent transliteration               59
+   enhanced                               Hyphenated words              547
+   enhanced                              Non-ASCII removal              161
+   enhanced                                 Number removal             2188
+   enhanced                        Punctuation and symbols             6096
+   enhanced                               Stopword removal             6920
+ items_changed percent_affected
+            NA             2.69
+            NA             1.56
+            NA             4.02
+            NA             0.70
+            NA             1.51
+            NA            18.60
+            NA             4.48
+            NA            23.35
+            NA            61.48
+            NA            15.10
+            NA            65.23
+            NA             0.61
+            NA            24.77
+            NA            63.74
+            NA            70.54
+           571             1.55
+            38             0.38
+             0             0.00
+             0             0.00
+           466             1.31
+             3             0.02
+           632             0.53
+             8             0.06
+             1             0.01
+             1             0.01
+           273             0.04
+           346             0.32
+             0             0.00
+             4             0.04
+           244             2.32
+           259             0.69
+          4741            15.10
+         49976            66.60
+          3743            18.65
+            52             0.36
+          3094            18.92
+           129             1.20
+            70             0.59
+           189             0.59
+          1141             5.47
+          7968             1.61
+          5049            21.88
+         41386            60.97
+        113866            69.21
+
+C. Most frequent spell-check rejections
+              word hunspell_rejected gaming_rescued actually_removed
+               poe               820            820                0
+              ARPG               688            688                0
+            Diablo               538            538                0
+               PoE               413            413                0
+               GGG               331            331                0
+          gameplay               211            211                0
+            diablo               198            198                0
+             ARPGs               146            146                0
+              arpg               142            142                0
+              devs               125            125                0
+               RPG               114            114                0
+                ok                97             97                0
+                de                64              0               64
+               rpg                53             53                0
+              alot                52              0               52
+              WASD                49             49                0
+               lol                41             41                0
+               que                39              0               39
+               ggg                38             38                0
+     replayability                38              0               38
+               gud                35              0               35
+         Wraeclast                35             35                0
+ microtransactions                33             33                0
+               lvl                31              0               31
+                pc                31              0               31
+
+D. Data-quality checks
+                           check    n input_class
+ missing: author_num_games_owned 9999     integer
+             missing_review_flag   47        <NA>
+             duplicate_text_flag 1718        <NA>
+                  copypasta_flag    8        <NA>
+           invalid_playtime_flag    1        <NA>
+                  ascii_art_flag   20        <NA>
+                       spam_flag   14        <NA>
+                   url_only_flag    2        <NA>
+           punctuation_only_flag  128        <NA>
+                   language_flag  137        <NA>
+
+E. Information loss
+            stage characters tokens vocabulary
+           review    1470877 268596      14292
+     review_clean     913273 145574       8948
+       review_api    1446836 267102      14189
+ review_sentiment    1003069 158817      12080
+
+R version 4.6.2 (2026-10-29 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=Kiswahili_Kenya.utf8  LC_CTYPE=Kiswahili_Kenya.utf8   
+[3] LC_MONETARY=Kiswahili_Kenya.utf8 LC_NUMERIC=C                    
+[5] LC_TIME=Kiswahili_Kenya.utf8    
+
+time zone: Europe/Berlin
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] stringr_1.6.0 stringi_1.8.9
+
+loaded via a namespace (and not attached):
+ [1] digest_0.6.39     later_1.4.8       tm_0.7-21         magrittr_2.0.5   
+ [5] glue_1.8.1        hunspell_3.0.6    parallel_4.6.2    lifecycle_1.0.5  
+ [9] xml2_1.6.0        ps_1.9.3          cli_3.6.6         NLP_0.3-3        
+[13] processx_3.10.0   vctrs_0.7.4       slam_0.1-58       compiler_4.6.2   
+[17] rstudioapi_0.19.0 tools_4.6.2       Rcpp_1.1.2        sess_3.6.0       
+[21] rlang_1.3.0       jsonlite_2.0.0   

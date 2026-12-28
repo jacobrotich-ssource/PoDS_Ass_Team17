@@ -1,0 +1,8 @@
+"stage","characters","tokens","vocabulary","dictionary_coverage_pct"
+"original",1470877,268596,14292,NA
+"review_api",1446731,267116,14190,NA
+"normalised",1500372,277866,14011,NA
+"review_sentiment",1002280,158836,12144,NA
+"review_clean",883639,139024,8890,NA
+"review_stemmed",784333,139024,5562,NA
+"review_lemmatized",833519,139031,6189,NA

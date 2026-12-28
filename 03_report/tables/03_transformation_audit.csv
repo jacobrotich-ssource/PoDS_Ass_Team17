@@ -1,0 +1,27 @@
+"operation","reviews_affected","items_changed","percent_affected"
+"Trademark symbols",0,0,0
+"HTML entities",0,0,0
+"Punctuation and spaces",209,1015,2.09
+"HTML removal",2,3,0.02
+"BBCode removal",53,632,0.53
+"URL removal",6,8,0.06
+"Email removal",1,1,0.01
+"Mention removal",1,1,0.01
+"Unticked template boxes",4,273,0.04
+"Separators and ASCII art",41,359,0.41
+"Steam-censored words",0,0,0
+"Hashtags",3,3,0.03
+"Emoticon processing",232,244,2.32
+"Emoji processing",69,259,0.69
+"Line breaks",1510,4741,15.1
+"Contraction expansion",1835,3688,18.35
+"Profanity normalisation",35,51,0.35
+"Slang normalisation",1892,3094,18.92
+"Repeated letters",151,169,1.51
+"Spelling correction",16,16,0.16
+"Accent transliteration",59,59,0.59
+"Hyphenated words",547,1141,5.47
+"Non-ASCII removal",174,7993,1.74
+"Number removal",2188,5049,21.88
+"Punctuation and symbols",6094,41271,60.95
+"Stopword removal",7281,113967,72.82

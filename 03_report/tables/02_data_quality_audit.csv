@@ -1,0 +1,25 @@
+"check","n"
+"missing: recommendationid",0
+"missing: review",0
+"missing: voted_up",0
+"missing: votes_up",0
+"missing: votes_funny",0
+"missing: weighted_vote_score",0
+"missing: timestamp_created",0
+"missing: timestamp_updated",0
+"missing: author_steamid",0
+"missing: author_num_games_owned",9999
+"missing: author_num_reviews",0
+"missing: author_playtime_forever",0
+"missing: author_playtime_last_two_weeks",0
+"missing: author_playtime_at_review",0
+"missing: author_last_played",0
+"missing IDs",0
+"duplicate IDs",0
+"duplicate rows",0
+"repeated review texts",1387
+"blank reviews",47
+"invalid timestamps",0
+"negative playtime",0
+"playtime at review above total",1
+"invalid votes",0

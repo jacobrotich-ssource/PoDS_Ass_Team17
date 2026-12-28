@@ -1,3 +1,7 @@
+#btw not included in analysis because the detector is failing in this case 70% 
+# some links embeded in real /good reviews 
+#no good example of promotional message
+
 library(tidyverse)
 
 # 1. Load original data

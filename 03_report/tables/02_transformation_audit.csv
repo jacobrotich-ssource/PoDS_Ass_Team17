@@ -1,0 +1,45 @@
+"pipeline","operation","reviews_affected","items_changed","percent_affected"
+"assignment","extract rating (nonmissing)",269,NA,2.69
+"assignment","apostrophes and encoding",156,NA,1.56
+"assignment","delete non-ASCII",402,NA,4.02
+"assignment","URLs and formatting",70,NA,0.7
+"assignment","repeated letters",151,NA,1.51
+"assignment","contractions",1860,NA,18.6
+"assignment","gaming aliases",448,NA,4.48
+"assignment","delete numbers",2335,NA,23.35
+"assignment","punctuation, symbols",6147,NA,61.48
+"assignment","new lines and tabs",1510,NA,15.1
+"assignment","extra spaces",6522,NA,65.23
+"assignment","single character",61,NA,0.61
+"assignment","spell filter",2477,NA,24.77
+"assignment","lowercase",6373,NA,63.74
+"assignment","stopwords, except not / final single character",7053,NA,70.54
+"enhanced","Unicode punctuation",155,571,1.55
+"enhanced","Unicode compatibility normalisation",38,38,0.38
+"enhanced","HTML entities",0,0,0
+"enhanced","Unrecognised HTML entities",0,0,0
+"enhanced","Punctuation and spaces",131,466,1.31
+"enhanced","HTML removal",2,3,0.02
+"enhanced","BBCode removal",53,632,0.53
+"enhanced","URL removal",6,8,0.06
+"enhanced","Email removal",1,1,0.01
+"enhanced","Mention removal",1,1,0.01
+"enhanced","Unticked template boxes",4,273,0.04
+"enhanced","Separators and ASCII art",32,346,0.32
+"enhanced","Steam-censored words",0,0,0
+"enhanced","Hashtags",4,4,0.04
+"enhanced","Emoticon processing",232,244,2.32
+"enhanced","Emoji processing",69,259,0.69
+"enhanced","Line breaks",1510,4741,15.1
+"enhanced","Lowercase",6659,49976,66.6
+"enhanced","Contraction expansion",1865,3743,18.65
+"enhanced","Profanity normalisation",36,52,0.36
+"enhanced","Slang normalisation",1892,3094,18.92
+"enhanced","Repeated letters",120,129,1.2
+"enhanced","Spelling correction",59,70,0.59
+"enhanced","Accent transliteration",59,189,0.59
+"enhanced","Hyphenated words",547,1141,5.47
+"enhanced","Non-ASCII removal",161,7968,1.61
+"enhanced","Number removal",2188,5049,21.88
+"enhanced","Punctuation and symbols",6096,41386,60.97
+"enhanced","Stopword removal",6920,113866,69.21
