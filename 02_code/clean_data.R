@@ -1,25 +1,20 @@
 # Task 3 - Path of Exile review cleaning
-# From the project root: source("02_code/R/clean_data.R", encoding = "UTF-8")
-#will attempt to produce these datasets in 01_data/cleaned:
-# review           : original Steam review, never overwritten
-# review_clean     : dictionary text, with gaming-word protection
-# review_api       : light cleaning for RoBERTa, same rows(data) as review_clean
-
-#stringi and stringr are used for regex and string manipulation
-#stringi is used to handle unicode well, removing acents akin cafe´ and normalizing characters
-#stringr is used for string manipulation say eg str_to_lower() and whitespace handling
-#tm is used for stopword lists, text mining, and text cleaning (lemmatization, stemming, etc.)
-#hunspell is used for spell checking and dictionary lookups
-
-required_packages <- c("stringi", "stringr", "tm", "hunspell") ##
-
-
+# Run from the project root: source("02_code/clean_data.R", encoding = "UTF-8")
+# Outputs: 01_data/processed/reviews_final.RData and reviews_final.csv.
+# review: original Steam review, untouched
+# review_clean: ASCII dictionary text, with gaming-word protection
+# review_api: lightly cleaned text for RoBERTa
+# review_sentiment: enhanced text for optional sensitivity analysis
+#
+# stringi/stringr: Unicode and regex; tm: stopwords; hunspell: spell checking.
+required_packages <- c("stringi", "stringr", "tm", "hunspell")
+missing_packages <- required_packages[!vapply(required_packages, requireNamespace,
+                                             logical(1), quietly = TRUE)]
+if (length(missing_packages))
+  stop("Install required packages first: ", paste(missing_packages, collapse = ", "))
 
 library(stringi)
 library(stringr)
-library(tm)
-library(hunspell)
-
 
 # Exercise 6 asks us to consider whether Hunspell rejects valid gaming terms.
 # TRUE retains the vetted gaming words; FALSE uses unmodified Hunspell filtering.
@@ -27,7 +22,9 @@ library(hunspell)
 PROTECT_GAMING_TERMS <- TRUE # to keep vetted gaming words in the cleaned text
 KEEP_EXTRA_WORDS <- TRUE   # to keep extra negation and intensifier words in the cleaned text
 MAP_EMOJIS <- TRUE         # to map emojis to words in the cleaned text, emojis scored in dict folder
-RUN_PIPELINE <- !exists("FUNCTIONS_ONLY", envir = environment(), inherits = FALSE) #to run the full cleaning pipeline, set FUNCTIONS_ONLY=TRUE in the environment to skip it
+# Set FUNCTIONS_ONLY <- TRUE when loading functions for tests.
+RUN_PIPELINE <- !isTRUE(if (exists("FUNCTIONS_ONLY", inherits = TRUE))
+                         FUNCTIONS_ONLY else FALSE)
 
 # Accept working directories at the project root, 02_code, or 02_code/R, all possible considerations of woking path
 project_root <- function() {
@@ -38,44 +35,103 @@ project_root <- function() {
   normalizePath(hit[1], mustWork = TRUE)
 }
 
-#take normal stop words and remove the protected words and some gaming slang that is not necessarily a stop word but is common in gaming reviews
+# Load the shared dictionary before first using its word lists or regex rules.
+# Both the folder and the R filename have varied in earlier versions.
+PROJECT_ROOT <- project_root()
+
+find_resource <- function(root, candidates, required = FALSE) {
+  paths <- file.path(root, candidates)
+  hit <- paths[file.exists(paths) & !dir.exists(paths)]
+  if (length(hit)) return(normalizePath(hit[1], mustWork = TRUE))
+  if (required) stop("Required file not found. Expected one of:\n",
+                     paste(paths, collapse = "\n"), call. = FALSE)
+  NA_character_
+}
+
+dictionary_file <- find_resource(PROJECT_ROOT, c(
+  "02_code/dictionaries.R/dictionary_words.R",
+  "02_code/dictionaries.R/dictionary_words",
+  "02_code/dictionaries_R/dictionary_words.R",
+  "02_code/dictionaries_R/dictionary_words.r",
+  "02_code/dictionaries_R/dictionary_words",
+  "02_code/R/dictionaries_R/dictionary_words.R"), required = TRUE)
+# Use an explicit environment so the dictionaries load identically when
+# clean_data.R is sourced normally or inside test_clean_data.R.
+dictionary_env <- new.env(parent = globalenv())
+dictionary_env$KEEP_EXTRA_WORDS <- KEEP_EXTRA_WORDS
+base::source(dictionary_file, local = dictionary_env, encoding = "UTF-8")
+message("Word lists: ", dictionary_file)
+
+required_lists <- c("protected_words", "gaming_words", "contraction_rules",
+  "slang_rules", "profanity_rules", "spelling_rules", "hyphen_rules",
+  "emoticon_positive", "emoticon_negative", "emoticon_neutral", "emoticon_rules",
+  "emoji_labels", "emoji_groups", "known_words", "whole_words")
+missing_lists <- setdiff(required_lists, ls(envir = dictionary_env, all.names = TRUE))
+if (length(missing_lists))
+  stop("Dictionary file is incomplete: ", dictionary_file, "\nMissing: ",
+       paste(missing_lists, collapse = ", "))
+
+# Explicit bindings avoid depending on the caller's workspace or on objects
+# left over from an earlier cleaning run.
+protected_words <- dictionary_env$protected_words
+gaming_words <- dictionary_env$gaming_words
+contraction_rules <- dictionary_env$contraction_rules
+slang_rules <- dictionary_env$slang_rules
+profanity_rules <- dictionary_env$profanity_rules
+spelling_rules <- dictionary_env$spelling_rules
+hyphen_rules <- dictionary_env$hyphen_rules
+emoticon_positive <- dictionary_env$emoticon_positive
+emoticon_negative <- dictionary_env$emoticon_negative
+emoticon_neutral <- dictionary_env$emoticon_neutral
+emoticon_rules <- dictionary_env$emoticon_rules
+emoji_labels <- dictionary_env$emoji_labels
+emoji_groups <- dictionary_env$emoji_groups
+known_words <- dictionary_env$known_words
+whole_words <- dictionary_env$whole_words
+
+# The extra sentiment column also preserves other negations and intensifiers.
 stop_words <- setdiff(c(tm::stopwords("english"), "can", "will", "shall"),
-                      c(protected_words, "gg", "op", "noob", "ok", "like"))
+                     c(protected_words, "gg", "op", "noob", "ok", "like"))
 
-
-#handle the case where the gaming_words.txt file is missing or empty. If it exists, read it and add its contents to the gaming_words vector.
-vocab_candidates <- file.path(c(".", "..", "../.."), "01_data/dictionaries/gaming_words.txt")
-vocab_file <- vocab_candidates[file.exists(vocab_candidates)][1]
+# Read extra gaming terms only if the optional vocabulary file exists.
+vocab_file <- find_resource(PROJECT_ROOT, c(
+  "01_data/dictionaries/gaming_words.txt", "02_code/dictionaries_R/gaming_words.txt"))
 if (!is.na(vocab_file)) {
-  extra <- trimws(readLines(vocab_file, warn = FALSE, encoding = "UTF-8")) #remove whitespace and read lines from the file
+  extra <- trimws(readLines(vocab_file, warn = FALSE, encoding = "UTF-8"))
   gaming_words <- c(gaming_words, extra[nzchar(extra) & !startsWith(extra, "#")])
 }
 gaming_words <- unique(stri_trans_tolower(gaming_words))
 gaming_words <- gaming_words[grepl("^[a-z0-9-]+$", gaming_words)]
-
-# Preserve both the term and its ordinary plural where explicitly listed.
+known_words <- unique(c(known_words, gaming_words))
 is_gaming <- function(w) stri_trans_tolower(w) %in% gaming_words
-english_dict <- hunspell::dictionary("en_US") #hunspell dictionary for spell checking
+english_dict <- hunspell::dictionary("en_US")
 
-# Use whole-token boundaries so, e.g., "op" does not match "shop" or "an" and "man".
-whole_words <- function(map) {
-  names(map) <- paste0("(?<![\\w'])", names(map), "(?![\\w'])")
-  map
-}
-
-#emoji categories is optional tho
-emoji_candidates <- file.path(c(".", "..", "../.."),
-                              "02_code/dictionaries.R/emoji_categories.csv")
-emoji_file <- emoji_candidates[file.exists(emoji_candidates)][1] # if the file exists, use it to read emoji categories
+# Prefer the team's emoji.csv; the earlier filename remains supported.
+emoji_file <- find_resource(PROJECT_ROOT, c(
+  "01_data/dictionaries/emoji.csv",
+  "01_data/dictionaries/emoji_categories.csv",
+  "02_code/dictionaries_R/emoji.csv",
+  "02_code/dictionaries_R/emoji_categories.csv",
+  "02_code/dictionaries.R/emoji.csv",
+  "02_code/dictionaries.R/emoji_categories.csv",
+  "dictionaries/emoji.csv", "dictionaries/emoji_categories.csv"))
 if (!is.na(emoji_file)) {
   labels <- read.csv(emoji_file, fileEncoding = "UTF-8", stringsAsFactors = FALSE,
                      colClasses = "character", check.names = FALSE)
+  names(labels) <- tolower(trimws(sub("^\ufeff", "", names(labels))))
+  if (all(c("emoji", "category") %in% names(labels))) {
+    labels$category <- tolower(trimws(labels$category))
+    labels$category[labels$category %in% c("no, flase", "no, false")] <- "no/false"
+  }
   if (!all(c("emoji", "category") %in% names(labels)) ||
       anyNA(labels$emoji) || anyNA(labels$category) ||
       any(!nzchar(labels$emoji)) || any(!nzchar(labels$category)) ||
       anyDuplicated(labels$emoji))
-    stop("emoji_categories.csv must have unique nonempty emoji and category fields.")
-  emoji_labels[labels$emoji] <- trimws(labels$category)
+    stop("Emoji CSV must have unique nonempty emoji and category fields: ", emoji_file)
+  emoji_labels[labels$emoji] <- labels$category
+  message("Emoji categories: ", emoji_file)
+} else {
+  message("No emoji CSV found; using labels in dictionary_words.R.")
 }
 
 positive_emoji <- c("love", "happy", "laugh", "like")
@@ -164,7 +220,11 @@ course_stopwords <- setdiff(tm::stopwords("english"), "not")
 # Digit-containing game names need handling before the general digit rule.
 # In this column we use letter-only aliases; the original and API text stay intact.
 course_game_aliases <- whole_words(c( #common gaming acronyms and their expansions
-  "poe2" = "poe two", "poe1" = "poe one", "p2w" = "pay to win",
+  "poe\\s*2" = "poe two", "poe\\s*1" = "poe one",
+  "path\\s+of\\s+exile\\s*2" = "path of exile two",
+  "path\\s+of\\s+exile\\s*1" = "path of exile one",
+  "diablo\\s*2" = "diablo two", "diablo\\s*3" = "diablo three",
+  "diablo\\s*4" = "diablo four", "p2w" = "pay to win",
   "f2p" = "free to play", "t16" = "tier sixteen", "t17" = "tier seventeen"))
 
 course_remove_stopwords <- function(x) {
@@ -188,13 +248,13 @@ course_steps <- list(
     x <- stri_replace_all_regex(x, "(?m)^[ \\t]*\u2610[^\\r\\n\u2611\u2612]*(?=[\u2611\u2612]|$)", " ")
     stri_replace_all_regex(x, "[\u2611\u2612]", " ")
   },
+  "URLs and formatting" = function(x) remove_noise(x),
   "delete non-ASCII" = function(x) {
     # Preserve the expected 'Café' -> 'Caf' behavior for Latin accents,
     # but insert a boundary for unsupported symbols/scripts, including emojis.
     x <- stri_replace_all_regex(x, "(?=[^\\x00-\\x7F])\\p{Latin}", "")
     stri_replace_all_regex(x, "[^\\x00-\\x7F]", " ")
   },
-  "URLs and formatting" = function(x) remove_noise(x),
   "repeated letters" = function(x) fix_elongation(x, course = TRUE),
   "contractions" = function(x) {
     # Case-sensitive casing is not important to the rule; preserve other words.
@@ -202,6 +262,8 @@ course_steps <- list(
       x <- stri_replace_all_regex(x, paste0("(?i)", p), contraction_rules[[p]])
     x
   },
+  "ambiguous contraction endings" = function(x)
+    stri_replace_all_regex(x, "(?i)(?<=\\p{L})'(?:s|d)\\b", ""),
   "gaming aliases" = function(x) {
     for (p in names(course_game_aliases))
       x <- stri_replace_all_regex(x, paste0("(?i)", p), course_game_aliases[[p]])
@@ -298,7 +360,8 @@ decode_entities <- function(x) {
 }
 
 # Keep ZWJ and variation selectors until emoji graphemes have been extracted.
-# Flag mojibake in the feature stage; ignore unknown or broken characters(emojis) in the cleaned text.
+# Flag mojibake in the feature stage; do not guess arbitrary broken encodings.
+fix_encoding <- function(x) {
   x <- as.character(x)
   x[is.na(x)] <- ""
   x <- iconv(enc2utf8(x), "UTF-8", "UTF-8", sub = " ")
@@ -321,6 +384,8 @@ decode_entities <- function(x) {
     "[\u2010-\u2015\u2212]" = "-", "[\u200b\u2060\ufeff\u00ad]" = "",
     "[\u00a0\u2000-\u200a\u202f\u3000]" = " ",
     "[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F\\x7F]" = " "), "Punctuation and spaces")
+  x
+}
 
 # Formatting and internet noise. Only real tags go: [the graphics] is kept.
 remove_noise <- function(x) {
@@ -424,13 +489,7 @@ emoji_report <- function(text, keep) {
   out[order(-out$initial_count, out$emoji), , drop = FALSE]
 }
 
-# Try the single- and double-letter versions against a dictionary. Words like
-# good, book and cool are untouched; recognised gaming acronyms are protected.
-known_words <- unique(c("so", "no", "yes", "please", "good", "bad", "too", "game",
-  "love", "boring", "amazing", "stop", "go", "great", "fun", "cool", "free",
-  "still", gaming_words))
-
-
+# Try recognised single- and double-letter variants; leave known words intact.
 elongation_replacement <- function(w, course = FALSE) {
   lower <- stri_trans_tolower(w)
   if (is_gaming(lower) || lower %in% c("aaa", "iii", "www", "xxx")) return(w)
@@ -757,7 +816,7 @@ prepare_reviews <- function(gamereviews, protect_gaming = PROTECT_GAMING_TERMS) 
   }
 
   # All sentiment methods work on the same resulting rows.
-  # Only blank/empty course text aecluded. Other problems
+  # Exclude only blank/empty dictionary text and duplicate IDs. Other problems
   # are flagged for investigation, not automatically treated as spam.
   course_ok <- nzchar(data$review_clean)
   dup <- duplicate_flags(id, course_ok, updated, raw)
@@ -882,6 +941,8 @@ run_cleaning <- function(root = project_root()) {
     if (nrow(x)) capture.output(print(x, row.names = FALSE)) else "(none)")
   report_lines <- c("DATA CLEANING REPORT - Path of Exile reviews",
     paste("Protect verified gaming vocabulary:", PROTECT_GAMING_TERMS),
+    paste("Word lists:", dictionary_file),
+    paste("Emoji definitions:", if (is.na(emoji_file)) "dictionary_words.R (fallback)" else emoji_file),
     "Original review is preserved. review_clean is for word dictionaries.",
     "review_api is lightly cleaned for RoBERTa; review_sentiment is optional enhanced text.",
     "All three text columns use the same retained review rows.",

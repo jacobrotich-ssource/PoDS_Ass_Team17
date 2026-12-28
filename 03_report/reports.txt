@@ -1,5 +1,7 @@
 DATA CLEANING REPORT - Path of Exile reviews
 Protect verified gaming vocabulary: TRUE
+Word lists: C:\Users\jacob\Desktop\PoDS_Ass_Team17.Rproj\02_code\dictionaries.R\dictionary_words.R
+Emoji definitions: C:\Users\jacob\Desktop\PoDS_Ass_Team17.Rproj\02_code\dictionaries.R\emoji_categories.csv
 Original review is preserved. review_clean is for word dictionaries.
 review_api is lightly cleaned for RoBERTa; review_sentiment is optional enhanced text.
 All three text columns use the same retained review rows.
@@ -16,25 +18,26 @@ A. Observation attrition
             collected 9999          100.00
          duplicate ID    0            0.00
          missing text   47            0.47
- empty after cleaning  745            7.45
-         final sample 9207           92.08
+ empty after cleaning  746            7.46
+         final sample 9206           92.07
 
 B. Cleaning transformations (review_clean and review_sentiment)
          pipeline                                      operation reviews_affected items_changed percent_affected
      review_clean                    extract rating (nonmissing)              269            NA             2.69
      review_clean                       apostrophes and encoding              156            NA             1.56
-     review_clean                               delete non-ASCII              402            NA             4.02
-     review_clean                            URLs and formatting               70            NA             0.70
+     review_clean                            URLs and formatting               90            NA             0.90
+     review_clean                               delete non-ASCII              385            NA             3.85
      review_clean                               repeated letters              151            NA             1.51
      review_clean                                   contractions             1860            NA            18.60
-     review_clean                                 gaming aliases              448            NA             4.48
-     review_clean                                 delete numbers             2335            NA            23.35
-     review_clean                           punctuation, symbols             6147            NA            61.48
+     review_clean                  ambiguous contraction endings             1177            NA            11.77
+     review_clean                                 gaming aliases              913            NA             9.13
+     review_clean                                 delete numbers             2048            NA            20.48
+     review_clean                           punctuation, symbols             5992            NA            59.93
      review_clean                             new lines and tabs             1510            NA            15.10
-     review_clean                                   extra spaces             6522            NA            65.23
+     review_clean                                   extra spaces             6465            NA            64.66
      review_clean                               single character               61            NA             0.61
      review_clean                                   spell filter             2477            NA            24.77
-     review_clean                                      lowercase             6373            NA            63.74
+     review_clean                                      lowercase             6348            NA            63.49
      review_clean stopwords, except not / final single character             7053            NA            70.54
  review_sentiment                            Unicode punctuation              155           571             1.55
  review_sentiment            Unicode compatibility normalisation               38            38             0.38
@@ -56,25 +59,25 @@ B. Cleaning transformations (review_clean and review_sentiment)
  review_sentiment                                      Lowercase             6659         49976            66.60
  review_sentiment                          Contraction expansion             1865          3743            18.65
  review_sentiment                        Profanity normalisation               36            52             0.36
- review_sentiment                            Slang normalisation             1892          3094            18.92
+ review_sentiment                            Slang normalisation             2061          3461            20.61
  review_sentiment                               Repeated letters              120           129             1.20
  review_sentiment                            Spelling correction               59            70             0.59
  review_sentiment                         Accent transliteration               59           189             0.59
  review_sentiment                               Hyphenated words              547          1141             5.47
  review_sentiment                              Non-ASCII removal              161          7968             1.61
- review_sentiment                                 Number removal             2188          5049            21.88
+ review_sentiment                                 Number removal             2022          4682            20.22
  review_sentiment                        Punctuation and symbols             6096         41386            60.97
  review_sentiment                               Stopword removal             6920        113866            69.21
 
 C. Spell-check rejections (complete)
                                                                    word hunspell_rejected gaming_rescued actually_removed
-                                                                    poe               820            820                0
+                                                                    poe              1151           1151                0
                                                                    ARPG               688            688                0
-                                                                 Diablo               538            538                0
-                                                                    PoE               413            413                0
+                                                                 diablo               377            377                0
+                                                                 Diablo               362            362                0
                                                                     GGG               331            331                0
+                                                                    PoE               251            251                0
                                                                gameplay               211            211                0
-                                                                 diablo               198            198                0
                                                                   ARPGs               146            146                0
                                                                    arpg               142            142                0
                                                                    devs               125            125                0
@@ -306,7 +309,6 @@ C. Spell-check rejections (complete)
                                                                defences                 4              0                4
                                                                  desync                 4              4                0
                                                                     Dev                 4              4                0
-                                                                 DIABLO                 4              4                0
                                                                 Dominus                 4              0                4
                                                                     DoT                 4              4                0
                                                                      du                 4              0                4
@@ -382,6 +384,7 @@ C. Spell-check rejections (complete)
                                                                 debuffs                 3              0                3
                                                                 defence                 3              0                3
                                                               definitly                 3              0                3
+                                                                 DIABLO                 3              3                0
                                                                 dificil                 3              0                3
                                                                    DLCs                 3              3                0
                                                                downvote                 3              0                3
@@ -579,7 +582,6 @@ C. Spell-check rejections (complete)
                                                                     des                 2              0                2
                                                                     DEX                 2              0                2
                                                                      di                 2              0                2
-                                                                 DIablo                 2              2                0
                                                                  Dialla                 2              0                2
                                                                 diehard                 2              0                2
                                                               differant                 2              0                2
@@ -3743,9 +3745,9 @@ D. Data-quality checks (including zero counts)
 E. Information loss (same initial rows)
             stage characters tokens vocabulary
            review    1470877 268596      14292
-     review_clean     913273 145574       8948
+     review_clean     912529 144342       8948
        review_api    1446836 267102      14189
- review_sentiment    1003163 158837      12081
+ review_sentiment    1004778 159204      12081
 
 F. Excluded observations
  source_row review_id               reason emoji_count rating non_ascii_count
@@ -4342,6 +4344,7 @@ F. Excluded observations
        7167 206802036 empty after cleaning           0     NA               0
        7194 206493542 empty after cleaning           0     NA               1
        7260 205782276 empty after cleaning           0     NA               0
+       7262 205769065 empty after cleaning           0     NA               0
        7295 205523550 empty after cleaning           0     NA               0
        7296 205503474 empty after cleaning           0     NA               0
        7310 205409275 empty after cleaning           0     NA               0
@@ -4663,9 +4666,10 @@ attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
-[1] hunspell_3.0.6 tm_0.7-21      testthat_3.3.2 stringr_1.6.0  stringi_1.8.9 
+[1] testthat_3.3.2 stringr_1.6.0  stringi_1.8.9 
 
 loaded via a namespace (and not attached):
- [1] digest_0.6.39     R6_2.6.1          later_1.4.8       magrittr_2.0.5    glue_1.8.1        parallel_4.6.2    lifecycle_1.0.5   xml2_1.6.0       
- [9] ps_1.9.3          cli_3.6.6         NLP_0.3-3         processx_3.10.0   vctrs_0.7.4       slam_0.1-58       compiler_4.6.2    rstudioapi_0.19.0
-[17] tools_4.6.2       brio_1.1.5        Rcpp_1.1.2        otel_0.3.0        sess_3.6.0        rlang_1.3.0       jsonlite_2.0.0   
+ [1] vctrs_0.7.4       slam_0.1-58       cli_3.6.6         rlang_1.3.0       otel_0.3.0        processx_3.10.0   pkgload_1.5.3     hunspell_3.0.6   
+ [9] jsonlite_2.0.0    sess_3.8.0        glue_1.8.1        rprojroot_2.1.2   ps_1.9.3          brio_1.1.5        NLP_0.3-3         lifecycle_1.0.5  
+[17] compiler_4.6.2    waldo_0.6.2       Rcpp_1.1.2        rstudioapi_0.19.0 tm_0.7-21         later_1.4.8       digest_0.6.39     R6_2.6.1         
+[25] parallel_4.6.2    magrittr_2.0.5    tools_4.6.2       withr_3.0.3       desc_1.4.3        xml2_1.6.0       

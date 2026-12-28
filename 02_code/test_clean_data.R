@@ -1,22 +1,29 @@
 # Test the cleaning functions without loading the collected reviews.
-
+# From the project root: testthat::test_file("02_code/test_clean_data.R")
 library(testthat)
 
-script <- c("clean_data.R", "R/clean_data.R", "02_code/R/clean_data.R")
+script <- c("clean_data.R", "02_code/clean_data.R",
+            "R/clean_data.R", "02_code/R/clean_data.R")
 script <- script[file.exists(script)][1]
 if (is.na(script)) stop("clean_data.R not found. Working directory: ", getwd())
 
-workspace <- new.env()
+workspace <- new.env(parent = globalenv())
 workspace$FUNCTIONS_ONLY <- TRUE
-source(script, local = workspace, encoding = "UTF-8")
-list2env(as.list(workspace), environment())
+script <- normalizePath(script, mustWork = TRUE)
+workspace$script <- script
+base::source(script, local = workspace, encoding = "UTF-8")
+stopifnot(identical(workspace$RUN_PIPELINE, FALSE))
+
+# Evaluate tests in the same workspace as the cleaning functions. Do not copy
+# their definitions into the calling environment or use old global variables.
+evalq({
 
 has <- function(text, words) {
   out <- strsplit(clean_review(text), " ")[[1]]
   all(words %in% out)
 }
 
-# Existing tests from the project 
+# Existing tests from the project ------------------------------------------------
 test_that("negation: n't and cannot", {
   expect_equal(clean_review("I don't like it"), "not like")
   expect_equal(clean_review("I cannot recommend it"), "not recommend")
@@ -110,7 +117,7 @@ test_that("dictionary text: not is kept, other stopwords are deleted", {
   expect_equal(clean_dictionary_review("I DON\u2019T like it"), "not like")
   expect_equal(clean_dictionary_review("I dont like it"), "not like")
   # Expansion keeps the auxiliary; the final stopword list decides whether
-  # it survives.
+  # it survives. Do not exempt can or will, which Task 3 does not require.
   expect_match(course_regex_clean("I cannot recommend it")$text, "can not recommend")
   expect_match(course_regex_clean("I won't want it")$text, "will not want")
   expect_equal(clean_dictionary_review("I cannot recommend it"),
@@ -163,7 +170,7 @@ test_that("extra features from the planning list", {
   expect_false(extract_features("Caf\u00e9 is good")$encoding_flag)
 })
 
-# Regression tests for bugs in the old script 
+# Regression tests for bugs in the old script -----------------------------------
 test_that("the words in the spell-check report survive in the course column", {
   terms <- c("arpg", "poe", "diablo", "gg", "ggg", "gameplay", "arpgs", "devs",
              "rpg", "ok", "wasd", "lol", "laggy", "nerfed", "endgame", "wraeclast")
@@ -327,3 +334,55 @@ test_that("export uses processed data and one report", {
   expect_false(dir.exists(file.path(root, "report", "tables")))
   unlink(root, recursive = TRUE)
 })
+
+
+test_that("ambiguous contraction suffixes do not produce stray s or d", {
+  x <- course_regex_clean("That's good. It's free. I'd play the game's campaign.")$text
+  expect_equal(x, "That good It free I play the game campaign")
+  expect_false(any(strsplit(clean_dictionary_review("It's free. That's great."), " ")[[1]] %in% c("s", "d")))
+  expect_equal(clean_dictionary_review("I don't like it"), "not like")
+  expect_equal(light_clean("It's great!"), "It's great!")
+})
+
+test_that("known numbered game titles retain their sequel", {
+  expect_match(course_regex_clean("Diablo 2 and PoE 2")$text, "diablo two and poe two")
+  expect_match(normalise_text("Diablo 2 and Path of Exile 2"), "diablo two and path of exile two")
+  expect_equal(light_clean("Diablo 2"), "Diablo 2")
+  expect_equal(course_regex_clean("60 FPS, 100 hours")$text, "FPS hours")
+  expect_equal(course_regex_clean("Good https://example.com/caf\u00e9 Amazing")$text,
+               "Good Amazing")
+})
+
+test_that("fresh session loads separate dictionary and prefers emoji.csv", {
+  root <- tempfile("dictionary_project_")
+  dir.create(file.path(root, "01_data", "dictionaries"), recursive = TRUE)
+  dir.create(file.path(root, "02_code", "dictionaries_R"), recursive = TRUE)
+  file.copy(script, file.path(root, "02_code", "clean_data.R"))
+  file.copy(dictionary_file, file.path(root, "02_code", "dictionaries_R", "dictionary_words.R"))
+  write.csv(data.frame(emoji = c("\U0001F525", "\u274c"), Freq = c(1, 1),
+                       category = c("love", "no, flase ")),
+            file.path(root, "01_data", "dictionaries", "emoji.csv"),
+            row.names = FALSE, fileEncoding = "UTF-8")
+  write.csv(data.frame(emoji = "\U0001F525", category = "unknown"),
+            file.path(root, "01_data", "dictionaries", "emoji_categories.csv"),
+            row.names = FALSE, fileEncoding = "UTF-8")
+  local_env <- new.env(parent = globalenv())
+  local_env$FUNCTIONS_ONLY <- TRUE
+  old <- getwd()
+  tryCatch({
+    setwd(root)
+    source("02_code/clean_data.R", local = local_env, encoding = "UTF-8")
+    expect_true("gameplay" %in% local_env$gaming_words)
+    expect_true(all(local_env$required_lists %in%
+                      ls(envir = local_env$dictionary_env, all.names = TRUE)))
+    expect_equal(local_env$emoji_category("\U0001F525"), "love")
+    expect_equal(local_env$emoji_category("\u274c"), "no/false")
+    expect_equal(basename(local_env$emoji_file), "emoji.csv")
+    expect_equal(local_env$light_clean("GOOD! \U0001F525"), "GOOD! \U0001F525")
+    expect_equal(local_env$clean_review("good \U0001F525"), "good love")
+    expect_false(local_env$RUN_PIPELINE)
+    setwd(file.path(root, "02_code"))
+    expect_equal(local_env$project_root(), normalizePath(root))
+  }, finally = { setwd(old); unlink(root, recursive = TRUE) })
+})
+}, envir = workspace)
