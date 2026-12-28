@@ -1,5 +1,5 @@
 # Test the cleaning functions without loading the collected reviews.
-# From the project root: testthat::test_file("02_code/R/test_clean_data.R")
+
 library(testthat)
 
 script <- c("clean_data.R", "R/clean_data.R", "02_code/R/clean_data.R")
@@ -16,7 +16,7 @@ has <- function(text, words) {
   all(words %in% out)
 }
 
-# Existing tests from the project ------------------------------------------------
+# Existing tests from the project 
 test_that("negation: n't and cannot", {
   expect_equal(clean_review("I don't like it"), "not like")
   expect_equal(clean_review("I cannot recommend it"), "not recommend")
@@ -110,7 +110,7 @@ test_that("dictionary text: not is kept, other stopwords are deleted", {
   expect_equal(clean_dictionary_review("I DON\u2019T like it"), "not like")
   expect_equal(clean_dictionary_review("I dont like it"), "not like")
   # Expansion keeps the auxiliary; the final stopword list decides whether
-  # it survives. Do not exempt can or will, which Task 3 does not require.
+  # it survives.
   expect_match(course_regex_clean("I cannot recommend it")$text, "can not recommend")
   expect_match(course_regex_clean("I won't want it")$text, "will not want")
   expect_equal(clean_dictionary_review("I cannot recommend it"),
@@ -163,7 +163,7 @@ test_that("extra features from the planning list", {
   expect_false(extract_features("Caf\u00e9 is good")$encoding_flag)
 })
 
-# Regression tests for bugs in the old script -----------------------------------
+# Regression tests for bugs in the old script 
 test_that("the words in the spell-check report survive in the course column", {
   terms <- c("arpg", "poe", "diablo", "gg", "ggg", "gameplay", "arpgs", "devs",
              "rpg", "ok", "wasd", "lol", "laggy", "nerfed", "endgame", "wraeclast")
