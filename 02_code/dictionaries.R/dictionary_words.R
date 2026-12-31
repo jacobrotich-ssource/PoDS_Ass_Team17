@@ -1,9 +1,8 @@
 # Reusable word lists and replacement rules for clean_data.R.
-# The main script loads this file after defining KEEP_EXTRA_WORDS.
-# If opened independently, use the same default setting.
+
 if (!exists("KEEP_EXTRA_WORDS", inherits = TRUE)) KEEP_EXTRA_WORDS <- TRUE
 
-# Wrap regex patterns so slang such as "op" does not match inside "shop".
+# Wrap regex patterns so slang such as "op" does not match inside "shop", or an and -> man.
 whole_words <- function(map) {
   names(map) <- paste0("(?<![\\w'])", names(map), "(?![\\w'])")
   map

@@ -4673,3 +4673,797 @@ loaded via a namespace (and not attached):
  [9] jsonlite_2.0.0    sess_3.8.0        glue_1.8.1        rprojroot_2.1.2   ps_1.9.3          brio_1.1.5        NLP_0.3-3         lifecycle_1.0.5  
 [17] compiler_4.6.2    waldo_0.6.2       Rcpp_1.1.2        rstudioapi_0.19.0 tm_0.7-21         later_1.4.8       digest_0.6.39     R6_2.6.1         
 [25] parallel_4.6.2    magrittr_2.0.5    tools_4.6.2       withr_3.0.3       desc_1.4.3        xml2_1.6.0       
+
+===== TASK 4: EXPLORATORY DATA ANALYSIS =====
+GAME: Path of Exile
+
+A. Saved sources (no new data collection)
+       dataset rows columns
+        top100  100      16
+   gamesummary    1      17
+   gamereviews 9999      15
+ reviews_final 9206     103
+Verified using source_row, recommendation IDs and original review text.
+
+B. Game profile
+appid: 238960
+name: Path of Exile
+type: game
+required_age: 0
+is_free: TRUE
+developers: Grinding Gear Games
+publishers: Grinding Gear Games
+genres: Action; Adventure; Indie; Massively Multiplayer; RPG; Free To Play
+release_date: 23 Oct, 2013
+coming_soon: FALSE
+short_description: You are an Exile, struggling to survive on the dark continent of Wraeclast, as you fight to earn power that will allow you to exact your revenge against those who wronged you. Path of Exile is an online Action RPG set in a dark fantasy world. The game is completely free and will never be pay-to-win.
+total_recs_store: 1025
+owners_steamspy: 20,000,000 .. 50,000,000
+total_reviews_steam: 144181
+total_positive_steam: 128284
+total_negative_steam: 15897
+review_score_desc: Very Positive
+The required_age field is Steam metadata, not necessarily a formal age certification.
+SteamSpy ownership is an estimated range, not measured owners or active players.
+total_recs_store is a separate store metric; use total_positive_steam and total_negative_steam for reviews.
+
+C. Context: top100 snapshot
+Rows in top100: 100; columns: name, developer, publisher, owners, score_rank, appid, average_forever, average_2weeks, median_forever, median_2weeks, ccu, price, initialprice, discount, positive, negative
+Matched game row(s): 28 (row positions, not necessarily ranks)
+
+Matched records
+          name           developer           publisher                   owners score_rank  appid average_forever average_2weeks median_forever median_2weeks
+ Path of Exile Grinding Gear Games Grinding Gear Games 20,000,000 .. 50,000,000         80 238960           13046           2290            546           314
+  ccu price initialprice discount positive negative
+ 6354     0            0        0   224547    27592
+
+D1. Recommendation counts and percentages (denominator = all rows per sample)
+          sample  recommendation      n percentage
+     Steam total     Recommended 128284     88.974
+     Steam total Not recommended  15897     11.026
+     Steam total         Unknown      0      0.000
+      Raw sample     Recommended   8453     84.538
+      Raw sample Not recommended   1546     15.462
+      Raw sample         Unknown      0      0.000
+ Retained sample     Recommended   7736     84.032
+ Retained sample Not recommended   1470     15.968
+ Retained sample         Unknown      0      0.000
+
+D2. Positive share among known recommendation labels
+          sample known_n positive_pct_known
+     Steam total  144181             88.974
+      Raw sample    9999             84.538
+ Retained sample    9206             84.032
+Change in positive share after cleaning (percentage points, all records): -0.51
+The collected reviews are a snapshot/sample, not the entire Steam review population or a random sample.
+
+D3. Row attrition (exclusion categories are mutually exclusive)
+                 step    n percentage_initial
+            Collected 9999          100.00000
+        Duplicate IDs    0            0.00000
+ Missing / blank text   47            0.47005
+ Empty after cleaning  746            7.46075
+             Retained 9206           92.06921
+
+E1. Missing raw metadata (NA only)
+                       variable missing percentage
+               recommendationid       0          0
+                         review       0          0
+                       voted_up       0          0
+                       votes_up       0          0
+                    votes_funny       0          0
+            weighted_vote_score       0          0
+              timestamp_created       0          0
+              timestamp_updated       0          0
+                 author_steamid       0          0
+         author_num_games_owned    9999        100
+             author_num_reviews       0          0
+        author_playtime_forever       0          0
+ author_playtime_last_two_weeks       0          0
+      author_playtime_at_review       0          0
+             author_last_played       0          0
+
+Missing or blank original text: 47
+Duplicate nonblank recommendation IDs (repeated rows beyond first): 0
+Missing/blank recommendation IDs: 0
+Distinct known reviewer IDs in raw sample: 9999
+Inconsistent playtime pairs (at-review time > total): raw 1; retained 1. Excluded from playtime summaries only.
+
+E2. Flagged retained observations (screening indicators, not verified spam or language)
+                   flag    n
+    missing_review_flag    0
+     duplicate_row_flag    0
+    duplicate_text_flag 1415
+         copypasta_flag    8
+ invalid_timestamp_flag    0
+  invalid_playtime_flag    1
+     invalid_votes_flag    0
+          encoding_flag    0
+         ascii_art_flag   12
+              spam_flag    8
+          url_only_flag    0
+  punctuation_only_flag    0
+          language_flag   13
+        missing_id_flag    0
+      duplicate_id_flag    0
+  api_raw_fallback_flag    0
+
+F1. Review creation dates (UTC)
+          sample valid_dates missing_or_invalid      first       last
+      Raw sample        9999                  0 2025-06-13 2026-12-26
+ Retained sample        9206                  0 2025-06-13 2026-12-26
+
+F2. Review volume by month (including zero-record periods)
+          sample     period    n
+      Raw sample 2025-06-01 1131
+      Raw sample 2025-07-01  751
+      Raw sample 2025-08-01  480
+      Raw sample 2025-09-01  350
+      Raw sample 2025-10-01  438
+      Raw sample 2025-11-01 1089
+      Raw sample 2025-12-01  418
+      Raw sample 2026-01-01  317
+      Raw sample 2026-02-01  307
+      Raw sample 2026-03-01  855
+      Raw sample 2026-04-01  449
+      Raw sample 2026-05-01  329
+      Raw sample 2026-06-01  290
+      Raw sample 2026-07-01  681
+      Raw sample 2026-08-01  546
+      Raw sample 2026-09-01  290
+      Raw sample 2026-10-01  175
+      Raw sample 2026-11-01  787
+      Raw sample 2026-12-01  316
+ Retained sample 2025-06-01 1054
+ Retained sample 2025-07-01  692
+ Retained sample 2025-08-01  447
+ Retained sample 2025-09-01  320
+ Retained sample 2025-10-01  413
+ Retained sample 2025-11-01  980
+ Retained sample 2025-12-01  378
+ Retained sample 2026-01-01  291
+ Retained sample 2026-02-01  284
+ Retained sample 2026-03-01  785
+ Retained sample 2026-04-01  410
+ Retained sample 2026-05-01  305
+ Retained sample 2026-06-01  268
+ Retained sample 2026-07-01  616
+ Retained sample 2026-08-01  508
+ Retained sample 2026-09-01  272
+ Retained sample 2026-10-01  162
+ Retained sample 2026-11-01  727
+ Retained sample 2026-12-01  294
+
+F3. Five highest-volume periods in the raw sample
+     sample     period    n
+ Raw sample 2025-06-01 1131
+ Raw sample 2025-11-01 1089
+ Raw sample 2026-03-01  855
+ Raw sample 2026-11-01  787
+ Raw sample 2025-07-01  751
+
+G1. Descriptive statistics; n = valid observations for each variable
+          sample                        variable    n missing_or_invalid       mean        sd      min     q1 median     q3      max
+      Raw sample          Total playtime (hours) 9998                  1 1271.58076 2014.4298 0.083333 74.037 506.17 1687.3 32352.90
+      Raw sample      Playtime at review (hours) 9998                  1 1051.08080 1844.3269 0.083333 34.967 298.50 1290.4 31866.35
+      Raw sample Playtime last two weeks (hours) 9999                  0    3.09740   19.4341 0.000000  0.000   0.00    0.0   335.88
+      Raw sample         Original review (words) 9999                  0   26.86229   71.1589 0.000000  2.000   7.00   22.0  1404.00
+      Raw sample    Original review (characters) 9999                  0  147.10241  400.3431 0.000000 12.000  38.00  116.0  7273.00
+      Raw sample          Helpful votes received 9999                  0    0.78918    7.3630 0.000000  0.000   0.00    0.0   414.00
+      Raw sample            Funny votes received 9999                  0    0.27133    3.0375 0.000000  0.000   0.00    0.0   223.00
+      Raw sample       Reviews written by author 9999                  0   21.44144  366.0320 1.000000  2.000   6.00   15.0 32991.00
+      Raw sample           Games owned by author    0               9999         NA        NA       NA     NA     NA     NA       NA
+ Retained sample          Total playtime (hours) 9205                  1 1301.97163 2057.8661 0.083333 77.967 531.63 1729.0 32352.90
+ Retained sample      Playtime at review (hours) 9205                  1 1079.16745 1886.1042 0.083333 37.233 314.97 1350.9 31866.35
+ Retained sample Playtime last two weeks (hours) 9206                  0    3.21049   19.9124 0.000000  0.000   0.00    0.0   335.88
+ Retained sample         Original review (words) 9206                  0   28.98664   73.7509 1.000000  3.000   8.00   25.0  1404.00
+ Retained sample    Original review (characters) 9206                  0  158.20932  414.7905 2.000000 15.000  43.00  129.0  7273.00
+ Retained sample          Helpful votes received 9206                  0    0.84738    7.6696 0.000000  0.000   0.00    0.0   414.00
+ Retained sample            Funny votes received 9206                  0    0.29111    3.1641 0.000000  0.000   0.00    0.0   223.00
+ Retained sample       Reviews written by author 9206                  0   21.90962  381.3508 1.000000  2.000   6.00   15.0 32991.00
+ Retained sample           Games owned by author    0               9206         NA        NA       NA     NA     NA     NA       NA
+Playtime is in hours; total playtime refers to collection, at-review playtime to when the review was written.
+Missing/negative/nonfinite numeric values are excluded from the respective summaries, not imputed.
+Original review lengths include nonmissing blank reviews as zero; retained lengths are measured BEFORE cleaning.
+Games owned by author is unavailable for every raw record; no estimate or chart is produced for it.
+
+G2. Cleaned word counts
+          sample                  variable    n missing_or_invalid   mean     sd min q1 median q3 max
+ Retained sample Dictionary-cleaned tokens 9206                  0 15.679 39.689   1  2      5 13 936
+
+G3. Retained review characteristics by Steam recommendation
+          sample                     variable    n missing_or_invalid       mean        sd      min     q1 median     q3   max
+     Recommended      Original review (words) 7736                  0   23.20476   58.9665 1.000000  3.000   7.00   19.0  1404
+     Recommended Original review (characters) 7736                  0  126.39866  336.4385 2.000000 13.000  37.00  102.0  7273
+     Recommended   Playtime at review (hours) 7735                  1 1120.64412 1950.1899 0.083333 42.342 346.23 1384.0 31866
+     Recommended       Total playtime (hours) 7735                  1 1357.50135 2128.8669 0.083333 91.450 581.98 1780.5 32353
+     Recommended                Helpful votes 7736                  0    0.48423    4.6962 0.000000  0.000   0.00    0.0   163
+     Recommended                  Funny votes 7736                  0    0.17865    3.1641 0.000000  0.000   0.00    0.0   223
+ Not recommended      Original review (words) 1470                  0   59.41429  121.1282 1.000000  7.000  21.00   59.0  1249
+ Not recommended Original review (characters) 1470                  0  325.61565  669.8682 3.000000 39.000 111.00  318.0  6616
+ Not recommended   Playtime at review (hours) 1470                  0  860.92116 1486.1785 0.083333 15.854 169.69 1118.2 20133
+ Not recommended       Total playtime (hours) 1470                  0 1009.77955 1603.4346 0.083333 31.946 295.96 1401.6 20133
+ Not recommended                Helpful votes 1470                  0    2.75850   15.7518 0.000000  0.000   1.00    2.0   414
+ Not recommended                  Funny votes 1470                  0    0.88299    3.0983 0.000000  0.000   0.00    1.0    67
+
+G4. Votes received: count bands in retained sample
+          kind votes    n percentage
+ Helpful votes     0 7449   80.91462
+ Helpful votes     1  953   10.35194
+ Helpful votes   2-5  588    6.38714
+ Helpful votes  6-20  161    1.74886
+ Helpful votes   21+   55    0.59744
+   Funny votes     0 8236   89.46339
+   Funny votes     1  612    6.64784
+   Funny votes   2-5  300    3.25874
+   Funny votes  6-20   41    0.44536
+   Funny votes   21+   17    0.18466
+
+H1. Emoji occurrence and review prevalence
+ sample_n reviews_with_emoji pct_reviews_with_emoji emoji_occurrences unique_symbols
+     9206                 48                 0.5214               220             97
+Emoji lookup: C:\Users\jacob\Desktop\PoDS_Ass_Team17.Rproj/02_code/dictionaries.R/emoji_categories.csv
+Counts measure observed grapheme clusters, not frequencies from the reference CSV.
+Categories are context-dependent meaning labels, not sentiment predictions.
+
+H2. Observed emoji categories
+    category   n percentage
+     unknown 152   69.09091
+       right  12    5.45455
+        like  10    4.54545
+    no/false  10    4.54545
+  disapprove   7    3.18182
+       laugh   6    2.72727
+        love   6    2.72727
+        fire   5    2.27273
+       happy   5    2.27273
+ heart-break   3    1.36364
+         sad   3    1.36364
+ hazard/stop   1    0.45455
+
+H3. Individual emoji frequencies (complete)
+ emoji    category  n                    codepoint
+     ★     unknown 29                       U+2605
+    ✅       right 12                       U+2705
+    ❌    no/false 10                       U+274C
+     💯     unknown 10                      U+1F4AF
+     👎  disapprove  7                      U+1F44E
+     👍        like  7                      U+1F44D
+    ✨     unknown  6                       U+2728
+     🧠     unknown  6                      U+1F9E0
+     🔥        fire  5                      U+1F525
+     😄       happy  4                      U+1F604
+     😂       laugh  4                      U+1F602
+     💎     unknown  4                      U+1F48E
+     ⚔️     unknown  4                U+2694+U+FE0F
+     💥     unknown  4                      U+1F4A5
+     💔 heart-break  3                      U+1F494
+    👍🏿        like  3              U+1F44D+U+1F3FF
+     🎮     unknown  3                      U+1F3AE
+     💀     unknown  3                      U+1F480
+     🗺️     unknown  3               U+1F5FA+U+FE0F
+     📈     unknown  3                      U+1F4C8
+     😆       laugh  2                      U+1F606
+     ♡        love  2                       U+2661
+     😍        love  2                      U+1F60D
+     😢         sad  2                      U+1F622
+     🌳     unknown  2                      U+1F333
+     💰     unknown  2                      U+1F4B0
+     😅     unknown  2                      U+1F605
+    ⭐     unknown  2                       U+2B50
+     🌟     unknown  2                      U+1F31F
+     🤩     unknown  2                      U+1F929
+    🧙‍♂️     unknown  2 U+1F9D9+U+200D+U+2642+U+FE0F
+     📜     unknown  2                      U+1F4DC
+     😏     unknown  2                      U+1F60F
+     😁       happy  1                      U+1F601
+     ⚠️ hazard/stop  1                U+26A0+U+FE0F
+     ♥️        love  1                U+2665+U+FE0F
+     ❤️        love  1                U+2764+U+FE0F
+     😭         sad  1                      U+1F62D
+     💁     unknown  1                      U+1F481
+     🐐     unknown  1                      U+1F410
+    🤷‍♀️     unknown  1 U+1F937+U+200D+U+2640+U+FE0F
+     🥹     unknown  1                      U+1F979
+     👹     unknown  1                      U+1F479
+     📚     unknown  1                      U+1F4DA
+    ⚡     unknown  1                       U+26A1
+     🌸     unknown  1                      U+1F338
+     🥲     unknown  1                      U+1F972
+     👀     unknown  1                      U+1F440
+     ♥     unknown  1                       U+2665
+     🔄     unknown  1                      U+1F504
+     🤓     unknown  1                      U+1F913
+     ☝     unknown  1                       U+261D
+     ✔     unknown  1                       U+2714
+     🤝     unknown  1                      U+1F91D
+     🐣     unknown  1                      U+1F423
+     🛸     unknown  1                      U+1F6F8
+     📘     unknown  1                      U+1F4D8
+     🧤     unknown  1                      U+1F9E4
+     📺     unknown  1                      U+1F4FA
+     🧳     unknown  1                      U+1F9F3
+    🤷‍♂️     unknown  1 U+1F937+U+200D+U+2642+U+FE0F
+     🧭     unknown  1                      U+1F9ED
+     🧱     unknown  1                      U+1F9F1
+     😤     unknown  1                      U+1F624
+     🌌     unknown  1                      U+1F30C
+     😒     unknown  1                      U+1F612
+     💤     unknown  1                      U+1F4A4
+     🌐     unknown  1                      U+1F310
+     🤯     unknown  1                      U+1F92F
+     😵     unknown  1                      U+1F635
+    🧘‍♂️     unknown  1 U+1F9D8+U+200D+U+2642+U+FE0F
+     🤡     unknown  1                      U+1F921
+     🤖     unknown  1                      U+1F916
+     🛠️     unknown  1               U+1F6E0+U+FE0F
+     😩     unknown  1                      U+1F629
+     🤑     unknown  1                      U+1F911
+     🪙     unknown  1                      U+1FA99
+     🏦     unknown  1                      U+1F3E6
+     📊     unknown  1                      U+1F4CA
+     💼     unknown  1                      U+1F4BC
+     😬     unknown  1                      U+1F62C
+     🧪     unknown  1                      U+1F9EA
+     🍷     unknown  1                      U+1F377
+     👁️     unknown  1               U+1F441+U+FE0F
+     🌀     unknown  1                      U+1F300
+     😐     unknown  1                      U+1F610
+     💢     unknown  1                      U+1F4A2
+     💉     unknown  1                      U+1F489
+     💘     unknown  1                      U+1F498
+     🌙     unknown  1                      U+1F319
+     🔮     unknown  1                      U+1F52E
+     💣     unknown  1                      U+1F4A3
+     🟩     unknown  1                      U+1F7E9
+     🧩     unknown  1                      U+1F9E9
+     🖼️     unknown  1               U+1F5BC+U+FE0F
+     🐧     unknown  1                      U+1F427
+     🥀     unknown  1                      U+1F940
+
+I. Frequent dictionary-cleaned words by recommendation (descriptive, not sentiment)
+           group  word    n rate_per_1000
+     Recommended  game 4700       48.0450
+     Recommended   not 1886       19.2793
+     Recommended  good 1370       14.0046
+     Recommended   poe 1097       11.2139
+     Recommended  best 1093       11.1730
+     Recommended  like 1069       10.9277
+     Recommended  play 1050       10.7335
+     Recommended   can  995       10.1712
+     Recommended exile  984       10.0588
+     Recommended  path  970        9.9157
+     Recommended   fun  950        9.7112
+     Recommended   one  884        9.0365
+ Not recommended  game 1683       36.1803
+ Not recommended   not 1578       33.9231
+ Not recommended  just  526       11.3077
+ Not recommended   can  509       10.9422
+ Not recommended   poe  490       10.5338
+ Not recommended  like  447        9.6094
+ Not recommended  play  387        8.3195
+ Not recommended   two  364        7.8251
+ Not recommended   one  360        7.7391
+ Not recommended  will  332        7.1372
+ Not recommended   get  330        7.0942
+ Not recommended  even  325        6.9867
+
+J. Figures generated in this run
+graphs/task4_01_recommendations.png
+graphs/task4_02_cleaning_attrition.png
+graphs/task4_03_missingness.png
+graphs/task4_04_review_volume.png
+graphs/task4_05_playtime_distribution.png
+graphs/task4_06_review_length.png
+graphs/task4_07_helpful_funny_votes.png
+graphs/task4_08_reviewer_experience.png
+graphs/task4_09_emoji_categories.png
+graphs/task4_10_emoji_frequency.png
+graphs/task4_11_common_words.png
+
+K. Interpretation notes
+Use this report for numerical results; do not copy old hardcoded sample counts.
+Raw and retained samples are linked, not independent groups. Large differences after cleaning may indicate selection bias.
+Recommendation (voted_up) precedes sentiment scoring. Do not call it a predicted sentiment or treat it as perfect ground truth.
+Descriptive comparisons do not establish causal relationships. Task 5 will quantify sentiment and investigate associations.
+The collection requested recent reviews; it is not a probability sample of all Steam reviews.
+Graph dates and distributions refer to the collected sample; do not claim changes in total Steam activity.
+R version: R version 4.6.2 (2026-10-29 ucrt)
+===== END TASK 4 =====
+
+ TASK 4: EXPLORATORY DATA ANALYSIS 
+GAME: Path of Exile
+
+A. Saved sources (no new data collection)
+       dataset rows columns
+        top100  100      16
+   gamesummary    1      17
+   gamereviews 9999      15
+ reviews_final 9206     103
+Verified using source_row, recommendation IDs and original review text.
+
+B. Game profile
+appid: 238960
+name: Path of Exile
+type: game
+required_age: 0
+is_free: TRUE
+developers: Grinding Gear Games
+publishers: Grinding Gear Games
+genres: Action; Adventure; Indie; Massively Multiplayer; RPG; Free To Play
+release_date: 23 Oct, 2013
+coming_soon: FALSE
+short_description: You are an Exile, struggling to survive on the dark continent of Wraeclast, as you fight to earn power that will allow you to exact your revenge against those who wronged you. Path of Exile is an online Action RPG set in a dark fantasy world. The game is completely free and will never be pay-to-win.
+total_recs_store: 1025
+owners_steamspy: 20,000,000 .. 50,000,000
+total_reviews_steam: 144181
+total_positive_steam: 128284
+total_negative_steam: 15897
+review_score_desc: Very Positive
+The required_age field is Steam metadata, not necessarily a formal age certification.
+SteamSpy ownership is an estimated range, not measured owners or active players.
+total_recs_store is a separate store metric; use total_positive_steam and total_negative_steam for reviews.
+
+C. Context: top100 snapshot
+Rows in top100: 100; columns: name, developer, publisher, owners, score_rank, appid, average_forever, average_2weeks, median_forever, median_2weeks, ccu, price, initialprice, discount, positive, negative
+Matched game row(s): 28 (row positions, not necessarily ranks)
+
+Matched records
+          name           developer           publisher                   owners score_rank  appid average_forever average_2weeks median_forever median_2weeks
+ Path of Exile Grinding Gear Games Grinding Gear Games 20,000,000 .. 50,000,000         80 238960           13046           2290            546           314
+  ccu price initialprice discount positive negative
+ 6354     0            0        0   224547    27592
+
+D1. Recommendation counts and percentages (denominator = all rows per sample)
+          sample  recommendation      n percentage
+     Steam total     Recommended 128284     88.974
+     Steam total Not recommended  15897     11.026
+     Steam total         Unknown      0      0.000
+      Raw sample     Recommended   8453     84.538
+      Raw sample Not recommended   1546     15.462
+      Raw sample         Unknown      0      0.000
+ Retained sample     Recommended   7736     84.032
+ Retained sample Not recommended   1470     15.968
+ Retained sample         Unknown      0      0.000
+
+D2. Positive share among known recommendation labels
+          sample known_n positive_pct_known
+     Steam total  144181             88.974
+      Raw sample    9999             84.538
+ Retained sample    9206             84.032
+Change in positive share after cleaning (percentage points, all records): -0.51
+The collected reviews are a snapshot/sample, not the entire Steam review population or a random sample.
+
+D3. Row attrition (exclusion categories are mutually exclusive)
+                 step    n percentage_initial
+            Collected 9999          100.00000
+        Duplicate IDs    0            0.00000
+ Missing / blank text   47            0.47005
+ Empty after cleaning  746            7.46075
+             Retained 9206           92.06921
+
+E1. Missing raw metadata (NA only)
+                       variable missing percentage
+               recommendationid       0          0
+                         review       0          0
+                       voted_up       0          0
+                       votes_up       0          0
+                    votes_funny       0          0
+            weighted_vote_score       0          0
+              timestamp_created       0          0
+              timestamp_updated       0          0
+                 author_steamid       0          0
+         author_num_games_owned    9999        100
+             author_num_reviews       0          0
+        author_playtime_forever       0          0
+ author_playtime_last_two_weeks       0          0
+      author_playtime_at_review       0          0
+             author_last_played       0          0
+
+Missing or blank original text: 47
+Duplicate nonblank recommendation IDs (repeated rows beyond first): 0
+Missing/blank recommendation IDs: 0
+Distinct known reviewer IDs in raw sample: 9999
+Inconsistent playtime pairs (at-review time > total): raw 1; retained 1. Excluded from playtime summaries only.
+
+E2. Flagged retained observations (screening indicators, not verified spam or language)
+                   flag    n
+    missing_review_flag    0
+     duplicate_row_flag    0
+    duplicate_text_flag 1415
+         copypasta_flag    8
+ invalid_timestamp_flag    0
+  invalid_playtime_flag    1
+     invalid_votes_flag    0
+          encoding_flag    0
+         ascii_art_flag   12
+              spam_flag    8
+          url_only_flag    0
+  punctuation_only_flag    0
+          language_flag   13
+        missing_id_flag    0
+      duplicate_id_flag    0
+  api_raw_fallback_flag    0
+
+F1. Review creation dates (UTC)
+          sample valid_dates missing_or_invalid      first       last
+      Raw sample        9999                  0 2025-06-13 2026-12-26
+ Retained sample        9206                  0 2025-06-13 2026-12-26
+
+F2. Review volume by month (including zero-record periods)
+          sample     period    n
+      Raw sample 2025-06-01 1131
+      Raw sample 2025-07-01  751
+      Raw sample 2025-08-01  480
+      Raw sample 2025-09-01  350
+      Raw sample 2025-10-01  438
+      Raw sample 2025-11-01 1089
+      Raw sample 2025-12-01  418
+      Raw sample 2026-01-01  317
+      Raw sample 2026-02-01  307
+      Raw sample 2026-03-01  855
+      Raw sample 2026-04-01  449
+      Raw sample 2026-05-01  329
+      Raw sample 2026-06-01  290
+      Raw sample 2026-07-01  681
+      Raw sample 2026-08-01  546
+      Raw sample 2026-09-01  290
+      Raw sample 2026-10-01  175
+      Raw sample 2026-11-01  787
+      Raw sample 2026-12-01  316
+ Retained sample 2025-06-01 1054
+ Retained sample 2025-07-01  692
+ Retained sample 2025-08-01  447
+ Retained sample 2025-09-01  320
+ Retained sample 2025-10-01  413
+ Retained sample 2025-11-01  980
+ Retained sample 2025-12-01  378
+ Retained sample 2026-01-01  291
+ Retained sample 2026-02-01  284
+ Retained sample 2026-03-01  785
+ Retained sample 2026-04-01  410
+ Retained sample 2026-05-01  305
+ Retained sample 2026-06-01  268
+ Retained sample 2026-07-01  616
+ Retained sample 2026-08-01  508
+ Retained sample 2026-09-01  272
+ Retained sample 2026-10-01  162
+ Retained sample 2026-11-01  727
+ Retained sample 2026-12-01  294
+
+F3. Five highest-volume periods in the raw sample
+     sample     period    n
+ Raw sample 2025-06-01 1131
+ Raw sample 2025-11-01 1089
+ Raw sample 2026-03-01  855
+ Raw sample 2026-11-01  787
+ Raw sample 2025-07-01  751
+
+G1. Descriptive statistics; n = valid observations for each variable
+          sample                        variable    n missing_or_invalid       mean        sd      min     q1 median     q3      max
+      Raw sample          Total playtime (hours) 9998                  1 1271.58076 2014.4298 0.083333 74.037 506.17 1687.3 32352.90
+      Raw sample      Playtime at review (hours) 9998                  1 1051.08080 1844.3269 0.083333 34.967 298.50 1290.4 31866.35
+      Raw sample Playtime last two weeks (hours) 9999                  0    3.09740   19.4341 0.000000  0.000   0.00    0.0   335.88
+      Raw sample         Original review (words) 9999                  0   26.86229   71.1589 0.000000  2.000   7.00   22.0  1404.00
+      Raw sample    Original review (characters) 9999                  0  147.10241  400.3431 0.000000 12.000  38.00  116.0  7273.00
+      Raw sample          Helpful votes received 9999                  0    0.78918    7.3630 0.000000  0.000   0.00    0.0   414.00
+      Raw sample            Funny votes received 9999                  0    0.27133    3.0375 0.000000  0.000   0.00    0.0   223.00
+      Raw sample       Reviews written by author 9999                  0   21.44144  366.0320 1.000000  2.000   6.00   15.0 32991.00
+      Raw sample           Games owned by author    0               9999         NA        NA       NA     NA     NA     NA       NA
+ Retained sample          Total playtime (hours) 9205                  1 1301.97163 2057.8661 0.083333 77.967 531.63 1729.0 32352.90
+ Retained sample      Playtime at review (hours) 9205                  1 1079.16745 1886.1042 0.083333 37.233 314.97 1350.9 31866.35
+ Retained sample Playtime last two weeks (hours) 9206                  0    3.21049   19.9124 0.000000  0.000   0.00    0.0   335.88
+ Retained sample         Original review (words) 9206                  0   28.98664   73.7509 1.000000  3.000   8.00   25.0  1404.00
+ Retained sample    Original review (characters) 9206                  0  158.20932  414.7905 2.000000 15.000  43.00  129.0  7273.00
+ Retained sample          Helpful votes received 9206                  0    0.84738    7.6696 0.000000  0.000   0.00    0.0   414.00
+ Retained sample            Funny votes received 9206                  0    0.29111    3.1641 0.000000  0.000   0.00    0.0   223.00
+ Retained sample       Reviews written by author 9206                  0   21.90962  381.3508 1.000000  2.000   6.00   15.0 32991.00
+ Retained sample           Games owned by author    0               9206         NA        NA       NA     NA     NA     NA       NA
+Playtime is in hours; total playtime refers to collection, at-review playtime to when the review was written.
+Missing/negative/nonfinite numeric values are excluded from the respective summaries, not imputed.
+Original review lengths include nonmissing blank reviews as zero; retained lengths are measured BEFORE cleaning.
+Games owned by author is unavailable for every raw record; no estimate or chart is produced for it.
+
+G2. Cleaned word counts
+          sample                  variable    n missing_or_invalid   mean     sd min q1 median q3 max
+ Retained sample Dictionary-cleaned tokens 9206                  0 15.679 39.689   1  2      5 13 936
+
+G3. Retained review characteristics by Steam recommendation
+          sample                     variable    n missing_or_invalid       mean        sd      min     q1 median     q3   max
+     Recommended      Original review (words) 7736                  0   23.20476   58.9665 1.000000  3.000   7.00   19.0  1404
+     Recommended Original review (characters) 7736                  0  126.39866  336.4385 2.000000 13.000  37.00  102.0  7273
+     Recommended   Playtime at review (hours) 7735                  1 1120.64412 1950.1899 0.083333 42.342 346.23 1384.0 31866
+     Recommended       Total playtime (hours) 7735                  1 1357.50135 2128.8669 0.083333 91.450 581.98 1780.5 32353
+     Recommended                Helpful votes 7736                  0    0.48423    4.6962 0.000000  0.000   0.00    0.0   163
+     Recommended                  Funny votes 7736                  0    0.17865    3.1641 0.000000  0.000   0.00    0.0   223
+ Not recommended      Original review (words) 1470                  0   59.41429  121.1282 1.000000  7.000  21.00   59.0  1249
+ Not recommended Original review (characters) 1470                  0  325.61565  669.8682 3.000000 39.000 111.00  318.0  6616
+ Not recommended   Playtime at review (hours) 1470                  0  860.92116 1486.1785 0.083333 15.854 169.69 1118.2 20133
+ Not recommended       Total playtime (hours) 1470                  0 1009.77955 1603.4346 0.083333 31.946 295.96 1401.6 20133
+ Not recommended                Helpful votes 1470                  0    2.75850   15.7518 0.000000  0.000   1.00    2.0   414
+ Not recommended                  Funny votes 1470                  0    0.88299    3.0983 0.000000  0.000   0.00    1.0    67
+
+G4. Votes received: count bands in retained sample
+          kind votes    n percentage
+ Helpful votes     0 7449   80.91462
+ Helpful votes     1  953   10.35194
+ Helpful votes   2-5  588    6.38714
+ Helpful votes  6-20  161    1.74886
+ Helpful votes   21+   55    0.59744
+   Funny votes     0 8236   89.46339
+   Funny votes     1  612    6.64784
+   Funny votes   2-5  300    3.25874
+   Funny votes  6-20   41    0.44536
+   Funny votes   21+   17    0.18466
+
+H1. Emoji occurrence and review prevalence
+ sample_n reviews_with_emoji pct_reviews_with_emoji emoji_occurrences unique_symbols
+     9206                 48                 0.5214               220             97
+Emoji lookup: C:\Users\jacob\Desktop\PoDS_Ass_Team17.Rproj/02_code/dictionaries.R/emoji_categories.csv
+Counts measure observed grapheme clusters, not frequencies from the reference CSV.
+Categories are context-dependent meaning labels, not sentiment predictions.
+
+H2. Observed emoji categories
+    category   n percentage
+     unknown 152   69.09091
+       right  12    5.45455
+        like  10    4.54545
+    no/false  10    4.54545
+  disapprove   7    3.18182
+       laugh   6    2.72727
+        love   6    2.72727
+        fire   5    2.27273
+       happy   5    2.27273
+ heart-break   3    1.36364
+         sad   3    1.36364
+ hazard/stop   1    0.45455
+
+H3. Individual emoji frequencies (complete)
+ emoji    category  n                    codepoint
+     ★     unknown 29                       U+2605
+    ✅       right 12                       U+2705
+    ❌    no/false 10                       U+274C
+     💯     unknown 10                      U+1F4AF
+     👎  disapprove  7                      U+1F44E
+     👍        like  7                      U+1F44D
+    ✨     unknown  6                       U+2728
+     🧠     unknown  6                      U+1F9E0
+     🔥        fire  5                      U+1F525
+     😄       happy  4                      U+1F604
+     😂       laugh  4                      U+1F602
+     💎     unknown  4                      U+1F48E
+     ⚔️     unknown  4                U+2694+U+FE0F
+     💥     unknown  4                      U+1F4A5
+     💔 heart-break  3                      U+1F494
+    👍🏿        like  3              U+1F44D+U+1F3FF
+     🎮     unknown  3                      U+1F3AE
+     💀     unknown  3                      U+1F480
+     🗺️     unknown  3               U+1F5FA+U+FE0F
+     📈     unknown  3                      U+1F4C8
+     😆       laugh  2                      U+1F606
+     ♡        love  2                       U+2661
+     😍        love  2                      U+1F60D
+     😢         sad  2                      U+1F622
+     🌳     unknown  2                      U+1F333
+     💰     unknown  2                      U+1F4B0
+     😅     unknown  2                      U+1F605
+    ⭐     unknown  2                       U+2B50
+     🌟     unknown  2                      U+1F31F
+     🤩     unknown  2                      U+1F929
+    🧙‍♂️     unknown  2 U+1F9D9+U+200D+U+2642+U+FE0F
+     📜     unknown  2                      U+1F4DC
+     😏     unknown  2                      U+1F60F
+     😁       happy  1                      U+1F601
+     ⚠️ hazard/stop  1                U+26A0+U+FE0F
+     ♥️        love  1                U+2665+U+FE0F
+     ❤️        love  1                U+2764+U+FE0F
+     😭         sad  1                      U+1F62D
+     💁     unknown  1                      U+1F481
+     🐐     unknown  1                      U+1F410
+    🤷‍♀️     unknown  1 U+1F937+U+200D+U+2640+U+FE0F
+     🥹     unknown  1                      U+1F979
+     👹     unknown  1                      U+1F479
+     📚     unknown  1                      U+1F4DA
+    ⚡     unknown  1                       U+26A1
+     🌸     unknown  1                      U+1F338
+     🥲     unknown  1                      U+1F972
+     👀     unknown  1                      U+1F440
+     ♥     unknown  1                       U+2665
+     🔄     unknown  1                      U+1F504
+     🤓     unknown  1                      U+1F913
+     ☝     unknown  1                       U+261D
+     ✔     unknown  1                       U+2714
+     🤝     unknown  1                      U+1F91D
+     🐣     unknown  1                      U+1F423
+     🛸     unknown  1                      U+1F6F8
+     📘     unknown  1                      U+1F4D8
+     🧤     unknown  1                      U+1F9E4
+     📺     unknown  1                      U+1F4FA
+     🧳     unknown  1                      U+1F9F3
+    🤷‍♂️     unknown  1 U+1F937+U+200D+U+2642+U+FE0F
+     🧭     unknown  1                      U+1F9ED
+     🧱     unknown  1                      U+1F9F1
+     😤     unknown  1                      U+1F624
+     🌌     unknown  1                      U+1F30C
+     😒     unknown  1                      U+1F612
+     💤     unknown  1                      U+1F4A4
+     🌐     unknown  1                      U+1F310
+     🤯     unknown  1                      U+1F92F
+     😵     unknown  1                      U+1F635
+    🧘‍♂️     unknown  1 U+1F9D8+U+200D+U+2642+U+FE0F
+     🤡     unknown  1                      U+1F921
+     🤖     unknown  1                      U+1F916
+     🛠️     unknown  1               U+1F6E0+U+FE0F
+     😩     unknown  1                      U+1F629
+     🤑     unknown  1                      U+1F911
+     🪙     unknown  1                      U+1FA99
+     🏦     unknown  1                      U+1F3E6
+     📊     unknown  1                      U+1F4CA
+     💼     unknown  1                      U+1F4BC
+     😬     unknown  1                      U+1F62C
+     🧪     unknown  1                      U+1F9EA
+     🍷     unknown  1                      U+1F377
+     👁️     unknown  1               U+1F441+U+FE0F
+     🌀     unknown  1                      U+1F300
+     😐     unknown  1                      U+1F610
+     💢     unknown  1                      U+1F4A2
+     💉     unknown  1                      U+1F489
+     💘     unknown  1                      U+1F498
+     🌙     unknown  1                      U+1F319
+     🔮     unknown  1                      U+1F52E
+     💣     unknown  1                      U+1F4A3
+     🟩     unknown  1                      U+1F7E9
+     🧩     unknown  1                      U+1F9E9
+     🖼️     unknown  1               U+1F5BC+U+FE0F
+     🐧     unknown  1                      U+1F427
+     🥀     unknown  1                      U+1F940
+
+I. Frequent dictionary-cleaned words by recommendation (descriptive, not sentiment)
+           group  word    n rate_per_1000
+     Recommended  game 4700       48.0450
+     Recommended   not 1886       19.2793
+     Recommended  good 1370       14.0046
+     Recommended   poe 1097       11.2139
+     Recommended  best 1093       11.1730
+     Recommended  like 1069       10.9277
+     Recommended  play 1050       10.7335
+     Recommended   can  995       10.1712
+     Recommended exile  984       10.0588
+     Recommended  path  970        9.9157
+     Recommended   fun  950        9.7112
+     Recommended   one  884        9.0365
+ Not recommended  game 1683       36.1803
+ Not recommended   not 1578       33.9231
+ Not recommended  just  526       11.3077
+ Not recommended   can  509       10.9422
+ Not recommended   poe  490       10.5338
+ Not recommended  like  447        9.6094
+ Not recommended  play  387        8.3195
+ Not recommended   two  364        7.8251
+ Not recommended   one  360        7.7391
+ Not recommended  will  332        7.1372
+ Not recommended   get  330        7.0942
+ Not recommended  even  325        6.9867
+
+J. Figures generated in this run
+graphs/task4_01_recommendations.png
+graphs/task4_02_cleaning_attrition.png
+graphs/task4_03_missingness.png
+graphs/task4_04_review_volume.png
+graphs/task4_05_playtime_distribution.png
+graphs/task4_06_review_length.png
+graphs/task4_07_helpful_funny_votes.png
+graphs/task4_08_reviewer_experience.png
+graphs/task4_09_emoji_categories.png
+graphs/task4_10_emoji_frequency.png
+graphs/task4_11_common_words.png
+
+K. Interpretation notes
+Use this report for numerical results; do not copy old hardcoded sample counts.
+Raw and retained samples are linked, not independent groups. Large differences after cleaning may indicate selection bias.
+Recommendation (voted_up) precedes sentiment scoring. Do not call it a predicted sentiment or treat it as perfect ground truth.
+Descriptive comparisons do not establish causal relationships. Task 5 will quantify sentiment and investigate associations.
+The collection requested recent reviews; it is not a probability sample of all Steam reviews.
+Graph dates and distributions refer to the collected sample; do not claim changes in total Steam activity.
+R version: R version 4.6.2 (2026-10-29 ucrt)
+ END TASK 4 
