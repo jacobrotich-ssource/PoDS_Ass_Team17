@@ -5467,3 +5467,298 @@ The collection requested recent reviews; it is not a probability sample of all S
 Graph dates and distributions refer to the collected sample; do not claim changes in total Steam activity.
 R version: R version 4.6.2 (2026-10-29 ucrt)
  END TASK 4 
+
+ TASK 5: SENTIMENT METHODS AND COMPARISON 
+Input: C:\Users\jacob\Desktop\PoDS_Ass_Team17.Rproj/01_data/processed/reviews_final.RData
+Analysed reviews: 9206 (all four methods retain the same rows)
+Dictionary input: review_clean; RoBERTa input: review_api.
+Unmatched dictionary reviews have NA scores and no_match labels, not neutral.
+Scores and labels are separate; Manual Bing score is rounded for the course, labels use exact counts.
+
+A. Manual Bing
+Lexicon: tidytext::get_sentiments('bing') (included Bing Liu lexicon)
+Positive entries: 2002; negative entries: 4778; ambiguous entries excluded: 3
+Tokens matched: 28593 of 144342 (19.81%).
+Raw positive: 17443; raw negative: 11150; adjusted positive: 17257; adjusted negative: 11336
+No polarity matches: 1774; mean review-level token coverage: 30.16%.
+Negation flips: 816; reviews affected: 637
+Reviews whose polarity label changed after negation: 268
+Rule: flip the sentiment of the next word only if it is a matched opinion word immediately preceded by not.
+This is not a full negation-scope, sarcasm or contextual model; cleaning can change adjacency.
+
+Optional sensitivity check: extra slang/emoji-aware cleaning, same Manual Bing rule.
+
+Strict vs enhanced dictionary input (same reviews)
+            input matched_tokens reviews_scored mean_score
+     review_clean          28593           7432    0.43647
+ review_sentiment          30628           7607    0.37931
+Reviews with a changed label: 565
+Sensitivity results are not used in the four required method comparisons.
+
+B. Syuzhet Bing: opening the black box
+Package version: 1.0.7
+Raw scores matching distinct-word reconstruction: 9206/9206
+Raw scores matching occurrence reconstruction: 8222/9206
+Selected count convention: distinct-word membership
+Normalized package score calculated only where raw score reconstruction agrees: 9206
+Raw package score equals unadjusted manual raw net: 8222
+Raw package score equals negation-adjusted manual raw net: 7915
+Positive lexicon overlap: 2002; negative overlap: 4778
+Manual-only positive / negative entries: 0 / 0
+Package-only positive / negative entries: 4 / 5
+Package raw scores are net sums; our normalized package scores divide by reconstructed positive + negative hits.
+
+Installed-package test examples (repetition and negation)
+           text syuzhet_bing positive negative
+           good            1        1        0
+ good good good            1        1        0
+       not good            1        1        0
+            bad           -1        0        1
+        not bad           -1        0        1
+Different scores can reflect repeat counting, dictionary differences, negation, and normalization.
+The source implementation uses dictionary membership; the reconstruction and probes check the installed version.
+
+C. NRC
+NRC polarity score = (positive - negative)/(positive + negative). No custom negation correction.
+A word may match multiple emotions and both polarity categories; counts need not add to a token total.
+The package's counts are retained as returned; the preceding repeated-word probe documents its behavior.
+
+NRC emotional profiles: totals and prevalence by recommendation
+           group      emotion reviews total_hits reviews_with_match percent_with_match mean_hits
+     All reviews        anger    9206       4143               2162             23.485   0.45003
+     All reviews anticipation    9206       8040               4189             45.503   0.87334
+     All reviews      disgust    9206       2705               1647             17.891   0.29383
+     All reviews         fear    9206       4317               2142             23.267   0.46893
+     All reviews          joy    9206       7156               4005             43.504   0.77732
+     All reviews      sadness    9206       4031               2081             22.605   0.43787
+     All reviews     surprise    9206       3670               2595             28.188   0.39865
+     All reviews        trust    9206       8134               3744             40.669   0.88355
+     Recommended        anger    7736       2627               1482             19.157   0.33958
+     Recommended anticipation    7736       6133               3469             44.842   0.79279
+     Recommended      disgust    7736       1489                996             12.875   0.19248
+     Recommended         fear    7736       2675               1466             18.950   0.34579
+     Recommended          joy    7736       5790               3408             44.054   0.74845
+     Recommended      sadness    7736       2335               1367             17.671   0.30184
+     Recommended     surprise    7736       2802               2125             27.469   0.36220
+     Recommended        trust    7736       6141               3049             39.413   0.79382
+ Not recommended        anger    1470       1516                680             46.259   1.03129
+ Not recommended anticipation    1470       1907                720             48.980   1.29728
+ Not recommended      disgust    1470       1216                651             44.286   0.82721
+ Not recommended         fear    1470       1642                676             45.986   1.11701
+ Not recommended          joy    1470       1366                597             40.612   0.92925
+ Not recommended      sadness    1470       1696                714             48.571   1.15374
+ Not recommended     surprise    1470        868                470             31.973   0.59048
+ Not recommended        trust    1470       1993                695             47.279   1.35578
+
+D. RoBERTa
+Endpoint: https://aidaho-edu.uni-hohenheim.de/sentiment/predict; batch size: 24; new calls enabled: FALSE
+Maximum new unique texts requested in this run: Inf
+Successful review predictions: 9206/9206
+Previously cached review rows: 9206; uncached unique texts at start: 0; new unique predictions: 0
+Cache last updated: 2026-12-31 22:33:27.413122
+
+API status
+ Var1 Freq
+   ok 9206
+New API requests disabled; cached predictions only.
+Confidence is the returned predicted-label probability/score, not sentiment magnitude.
+
+RoBERTa confidence summaries by predicted label (not comparable to polarity scores)
+   method n_scored n_unscored    mean  median      sd     min     max
+ positive     5698          0 0.85447 0.92401 0.15145 0.35042 0.99145
+  neutral     1531          0 0.62348 0.60801 0.13043 0.33722 0.95700
+ negative     1977          0 0.77811 0.83071 0.15574 0.34245 0.96690
+
+E1. Sentiment label distributions (all retained reviews included in denominator)
+       method       label    n percent
+  Manual Bing    positive 5109 55.4964
+  Manual Bing     neutral  737  8.0056
+  Manual Bing    negative 1586 17.2279
+  Manual Bing    no_match 1774 19.2700
+  Manual Bing unavailable    0  0.0000
+ Syuzhet Bing    positive 5115 55.5616
+ Syuzhet Bing     neutral  773  8.3967
+ Syuzhet Bing    negative 1544 16.7717
+ Syuzhet Bing    no_match 1774 19.2700
+ Syuzhet Bing unavailable    0  0.0000
+          NRC    positive 4106 44.6013
+          NRC     neutral  607  6.5935
+          NRC    negative 1359 14.7621
+          NRC    no_match 3134 34.0430
+          NRC unavailable    0  0.0000
+      RoBERTa    positive 5698 61.8944
+      RoBERTa     neutral 1531 16.6305
+      RoBERTa    negative 1977 21.4751
+      RoBERTa    no_match    0  0.0000
+      RoBERTa unavailable    0  0.0000
+
+E1b. Steam recommendation distribution (all retained reviews)
+            method       label    n percent
+ Steam (reference)    positive 7736  84.032
+ Steam (reference)     neutral    0   0.000
+ Steam (reference)    negative 1470  15.968
+ Steam (reference)    no_match    0   0.000
+ Steam (reference) unavailable    0   0.000
+Steam voted_up is the reviewer's recommendation; it is not neutral sentiment or a model score.
+
+E2a. Raw net scores (not necessarily on the same measurement scale)
+                      method n_scored n_unscored    mean median     sd  min max
+ Manual Bing before negation     9206          0 0.68358      1 5.4433 -468  47
+  Manual Bing after negation     9206          0 0.64317      1 5.4449 -468  49
+            Syuzhet Bing raw     9206          0 0.66348      1 1.9826  -20  24
+                 NRC raw net     9206          0 0.69846      0 2.0994  -14  36
+
+E2b. Normalized dictionary score summaries (no matches excluded)
+       method n_scored n_unscored    mean  median      sd min max
+  Manual Bing     7432       1774 0.43647 1.00000 0.71218  -1   1
+ Syuzhet Bing     7432       1774 0.44178 1.00000 0.70737  -1   1
+          NRC     6072       3134 0.38347 0.63636 0.72639  -1   1
+
+E3. Pairwise score correlations (complete scored pairs only)
+      method1      method2 comparable_n pearson spearman
+  Manual Bing Syuzhet Bing         7432 0.94673  0.95356
+  Manual Bing          NRC         5725 0.69536  0.71702
+ Syuzhet Bing          NRC         5725 0.74435  0.76018
+
+E4. Pairwise label agreement (positive, neutral, negative; no_match/unavailable omitted)
+      method1      method2 comparable_n label_agreement_pct
+  Manual Bing Syuzhet Bing         7432              94.645
+  Manual Bing          NRC         5725              74.690
+  Manual Bing      RoBERTa         7432              76.561
+ Syuzhet Bing          NRC         5725              76.437
+ Syuzhet Bing      RoBERTa         7432              75.215
+          NRC      RoBERTa         6072              67.540
+
+F1. Agreement with Steam recommendations (binary predictions only)
+       method steam_known binary_predictions coverage_pct agreement_pct positive_precision_pct positive_recall_pct negative_recall_pct balanced_agreement_pct
+  Manual Bing        9206               6695       72.724        84.137                 94.343              86.179              73.775                 79.977
+ Syuzhet Bing        9206               6659       72.333        83.421                 93.705              85.973              70.295                 78.134
+          NRC        9206               5465       59.363        77.164                 89.162              82.012              55.544                 68.778
+      RoBERTa        9206               7675       83.370        88.313                 98.245              87.537              92.188                 89.862
+ majority_baseline_pct positive_f1_pct negative_f1_pct   TP   TN  FP  FN
+                83.540          90.077          60.491 4820  813 289 773
+                83.721          89.673          57.991 4793  762 322 782
+                81.683          85.438          47.119 3661  556 445 803
+                83.322          92.582          72.459 5598 1180 100 797
+Coverage is the share of known recommendations receiving a positive/negative prediction.
+Agreement, precision, recall and F1 are conditional on that binary subset. Compare coverage as well.
+Balanced agreement averages positive and negative recall; the majority baseline uses the same binary subset.
+High agreement can be misleading in an imbalanced recommendation sample.
+
+F2. Full recommendation-by-prediction counts (including neutral/no_match/unavailable)
+       method    steam  prediction Freq
+  Manual Bing positive    positive 4820
+  Manual Bing negative    positive  289
+  Manual Bing positive     neutral  592
+  Manual Bing negative     neutral  145
+  Manual Bing positive    negative  773
+  Manual Bing negative    negative  813
+  Manual Bing positive    no_match 1551
+  Manual Bing negative    no_match  223
+  Manual Bing positive unavailable    0
+  Manual Bing negative unavailable    0
+ Syuzhet Bing positive    positive 4793
+ Syuzhet Bing negative    positive  322
+ Syuzhet Bing positive     neutral  610
+ Syuzhet Bing negative     neutral  163
+ Syuzhet Bing positive    negative  782
+ Syuzhet Bing negative    negative  762
+ Syuzhet Bing positive    no_match 1551
+ Syuzhet Bing negative    no_match  223
+ Syuzhet Bing positive unavailable    0
+ Syuzhet Bing negative unavailable    0
+          NRC positive    positive 3661
+          NRC negative    positive  445
+          NRC positive     neutral  422
+          NRC negative     neutral  185
+          NRC positive    negative  803
+          NRC negative    negative  556
+          NRC positive    no_match 2850
+          NRC negative    no_match  284
+          NRC positive unavailable    0
+          NRC negative unavailable    0
+      RoBERTa positive    positive 5598
+      RoBERTa negative    positive  100
+      RoBERTa positive     neutral 1341
+      RoBERTa negative     neutral  190
+      RoBERTa positive    negative  797
+      RoBERTa negative    negative 1180
+      RoBERTa positive    no_match    0
+      RoBERTa negative    no_match    0
+      RoBERTa positive unavailable    0
+      RoBERTa negative unavailable    0
+
+F3. Fair comparison on the same binary-prediction subset
+       method common_n agreement_pct
+  Manual Bing     4204        86.441
+ Syuzhet Bing     4204        85.799
+          NRC     4204        82.683
+      RoBERTa     4204        89.986
+The common subset is selective, particularly when dictionaries lack matching words.
+
+G1. Largest normalized Manual vs Syuzhet differences (examples)
+        id                                             clean_excerpt manual package negation_flips
+ 244478534 update game update system requirements cause not accurate     -1       1              1
+ 243991182                                  not bad kinda old though      1      -1              1
+ 243757768                         devs abandoned poe two not bother      1      -1              1
+ 243617024                                                  not good     -1       1              1
+ 243126648                                              not free try     -1       1              1
+ 242833099                              not mind not good people say     -1       1              1
+ 242307158                                                  not good     -1       1              1
+ 242271159                                       not broke not patch      1      -1              1
+
+G2. Manual vs RoBERTa disagreements (highest model confidence first)
+        id
+ 235418667
+ 201548326
+ 206752006
+ 207849339
+ 220678736
+ 217721202
+ 232638887
+ 209602465
+                                                                                                                                                          excerpt
+                                                                                                                               Very nice game, i'm so addicted!!!
+                                                                                 Steep learning curve but its a very fun game to play. Can't wait to get further!
+                                                                        This game is the only game That I can keep playing without ever getting bored! I love it!
+                                                       I loved the complexity and overall amount of content in this game. I highly reccomend a blind playthrough!
+                                                                                                                           Best game, 100% mega chill gameplay!!!
+                                                                                       I'm excited to share that I'm starting my doctor's degree in Path of Exile
+ First played this game 11 years ago. Took a few years break and got addicted again back in metamorph league. This game is great and I am excited for the next 10
+                                                                                              its a great game that u can spend your time in and never get tired.
+  manual  roberta confidence
+ neutral positive      0.990
+ neutral positive      0.989
+ neutral positive      0.987
+ neutral positive      0.987
+ neutral positive      0.987
+ neutral positive      0.986
+ neutral positive      0.986
+ neutral positive      0.985
+These examples are diagnostic, not a random sample or verified errors.
+
+H. Generated figures
+graphs/task5_01_label_distribution.png
+graphs/task5_02_dictionary_scores.png
+graphs/task5_03_bing_comparison.png
+graphs/task5_04_nrc_emotions.png
+graphs/task5_07_nrc_overall.png
+graphs/task5_05_steam_agreement.png
+graphs/task5_06_roberta_confidence.png
+graphs/task5_08_roberta_confidence_agreement.png
+
+I. Limitations and next steps
+Dictionary methods miss context, negation scope, sarcasm, game-specific vocabulary and sometimes emojis.
+RoBERTa is trained/fine-tuned on a different domain (tweets); Steam review performance is not guaranteed.
+No text was manually shortened for the API; server-side truncation is unknown.
+Do not treat model confidence as a continuous sentiment score or as proof of correctness.
+Do not interpret comparisons with voted_up as validated accuracy against human sentiment annotations.
+Alternative approaches include AFINN, VADER, domain-specific lexicons and classifiers trained on annotated gaming reviews.
+For further comparisons, run 05_sentiment_diagnostics.R on the saved results.
+Method references: Bing Liu opinion lexicon; tidytext::get_sentiments; syuzhet package and NRC (Mohammad & Turney); university sentiment API.
+Documentation: https://juliasilge.github.io/tidytext/reference/get_sentiments.html
+Syuzhet source: https://rdrr.io/cran/syuzhet/src/R/syuzhet.R
+R version: R version 4.6.2 (2026-10-29 ucrt)
+syuzhet: 1.0.7; ggplot2: 4.0.5
+===== END TASK 5 SENTIMENT METHODS =====
+
